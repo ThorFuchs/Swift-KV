@@ -1,0 +1,39 @@
+name: K1-R2 Apple Qualification
+on:
+  push:
+    branches:
+      - work/k1-json-codec
+      - work/k1-r2-*
+    paths:
+      - '.github/workflows/k1-r2-apple.yml'
+      - 'Tools/K1R2/apple.py'
+      - 'Package.swift'
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'Adapters/KVJSON/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apple:
+    name: Apple ${{ matrix.lane }} — Swift 6.4.2
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [macos, ios]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Strict runtime qualification
+        run: python3 -B Tools/K1R2/apple.py --lane ${{ matrix.lane }} --output-dir ".qualification/k1/r2-${{ matrix.lane }}"
+      - name: Preserve receipts and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: k1-r2-${{ matrix.lane }}-${{ github.sha }}
+          path: |
+            .qualification/k1/r2-${{ matrix.lane }}/qualification.json
+            .qualification/k1/r2-${{ matrix.lane }}/*.log
+          if-no-files-found: error
+          retention-days: 14
