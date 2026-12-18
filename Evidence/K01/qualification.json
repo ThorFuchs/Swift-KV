@@ -1,0 +1,196 @@
+{
+  "debugTests": 14,
+  "docExamples": [
+    "GettingStarted-1",
+    "GettingStarted-2",
+    "KeyIdentity-1"
+  ],
+  "doccRenderedRecords": 58,
+  "externalDependencies": 0,
+  "format": "swift-kv-k01-qualification-v1",
+  "locatedSymbolsWithoutComments": [],
+  "negativeCompileTests": [
+    "mutable-subscript",
+    "wrong-value",
+    "dictionary-literal",
+    "unvalidated-literal",
+    "textual-read-no-try",
+    "string-subscript-mutable"
+  ],
+  "notAdmitted": [
+    "Apple SDK/deployment/runtime",
+    "KVJSON",
+    "KVSQLite",
+    "CAS/transactional batches/sync",
+    "release"
+  ],
+  "recordedAtUTC": "2026-12-16T17:17:10.750201+00:00",
+  "releaseTests": 14,
+  "scope": "in-memory K0 core and explicitly run lanes; not persistence or release",
+  "sourceSHA256": {
+    "Experiments/Surface/BuilderWitness.swift": "048cf0f222555630cc9f491e9cdd65cc3cf2a355260e404b0e43085b487cec99",
+    "Experiments/Surface/Package.swift": "a65433e53b5c2ac5cf944d15e852547ebf59f131a059b460c21d7e74f2fb0b25",
+    "Package.swift": "ab5dc2806e9199adafa12597f9ad54e8890dd859906e28bc660395ca5f0104ce",
+    "Sources/KV/KV.docc/GettingStarted.md": "a37389abb0345ad63ae3e30834d494f8436b7cae4cf4af91f79c371e9f0a9aa5",
+    "Sources/KV/KV.docc/KV.md": "048353b57428447ce2b74458e9f3c6687d0ab9c88f1b9a24436f591c0bba4e8e",
+    "Sources/KV/KV.docc/KeyIdentity.md": "6deb3593112ed9b0adea08a4612947eb9cd4f76adf52ed71f8da172998fcf4d9",
+    "Sources/KV/KV.docc/PersistenceBoundary.md": "0a327662ba4091fd3943f9737d227e941deee996f3e50d9ac83d7e351feb0d9d",
+    "Sources/KV/KVError.swift": "143e97d963de37ad7da93c371d0e10dd6e5a4c9c657f748c98f44cda6ba13c7a",
+    "Sources/KV/KVKey.swift": "bc649b8a00f67772276428e1f89eee2acb4b0c673634a362ac94b08f51beaad2",
+    "Sources/KV/KVLimits.swift": "40ad11a72a96464aafdfcd2d3a1cc6c2a1be8791eb5be6f76454f0451cd5de02",
+    "Sources/KV/KVLookup.swift": "49330e330317b3632e773f4b02fa801a63f13a0d27edd2f9de51d001bcecd65d",
+    "Sources/KV/KVMap.swift": "dbfd460b0758f76d3233f9e7f61258e007db5fc92f024a03b41fcbeb8855689e",
+    "Specification/KV-K0.1-Surface.md": "9c64273bf7f68d93ea8846bcf4c489c77693cf37221996c4d68fb88714fbe6af",
+    "Specification/KV-K0.md": "325c2a094e662c214cf848c16a33e837cc1fe7726e65e19e6aea47fa376ae488",
+    "Tests/KVTests/Fixtures/key-vectors.json": "bf8e153e6892d78d1ccbdfd33c564d35d7e23cbdb93d7ec70128bc30c7c0cb4a",
+    "Tests/KVTests/KeyTests.swift": "bc2530d2bae73cc4f4efaa9a1e2c16e5fec6630379870c7d5fd141c514efe666",
+    "Tests/KVTests/MapTests.swift": "147dd5094d5b53c1989892cb12d13346b743165498c931f8c9ecd49f6c740341",
+    "Tests/KVTests/SurfaceTests.swift": "2f530c7a650e0d9fd9014c25c5eddb0fdf44cbda6d0ca8296a71b45ab0b87868",
+    "Tools/ConsumerWitness/Package.swift": "57282d576a8aa1629971da606ea4de53410d03af2b0a7c086c3a3bb191cb8e99",
+    "Tools/ConsumerWitness/Sources/KVConsumerWitness/main.swift": "019850016c8dd1a15636e549d91697145d22fd5620ab796c5156d7fac68154b6",
+    "Tools/SurfaceNegative/dictionary-literal.swift.txt": "ad129d7fd0541b1d3bc3de4ab8ecf08cd318ba58dc1db81e1e6a50427c4b4a21",
+    "Tools/SurfaceNegative/mutable-subscript.swift.txt": "7ae5d3dbf8dc12d3e31ff9e3c58e1efe9b5c527ceec87b05131cb0076c9e16fa",
+    "Tools/SurfaceNegative/string-subscript-mutable.swift.txt": "af81e4453d6194e38de282bb9b3477d62984ec0f1c8c5c9938957e263260385d",
+    "Tools/SurfaceNegative/textual-read-no-try.swift.txt": "05c094cf7a925aa70fa8b0a5bbfe8268043f839fd1d53fa124c018d74719d12f",
+    "Tools/SurfaceNegative/unvalidated-literal.swift.txt": "c8d9fe38071995e29424eab420eee06aa7b0cb056cc4df286456b9f4e0fef375",
+    "Tools/SurfaceNegative/wrong-value.swift.txt": "60c2a655a366e2ca2f5c0b0f9f1240e0ea47079df861bb80096fa80ac456bdba",
+    "Tools/qualify.py": "ca652971ebfd15e027e5fcab5d724e36fd24d8b3d0cabf832bca3ef4eecfa5a9"
+  },
+  "status": "PASS",
+  "steps": [
+    {
+      "exitCode": 0,
+      "logSHA256": "7c811e5cb6a9cc03cb630c6ee61c720c37c7b659f4664a7244bd4e7e4b753871",
+      "name": "compiler"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "343370a304e722b18b195ffee14f33d0db71ceecefa738feb9c40dcd9ed26777",
+      "name": "target"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "40c748caaad11f1d532c3f2f2477741b4098677133d8f7bc457a614eafe23efa",
+      "name": "manifest"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "3d4af34dcf0c959612ab7b8280c6904748520508cc4d2defe7d2eb7764e22d57",
+      "name": "graph"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "24584f685f33834ed84c4a04e7462377b8f85f4bf64e6f92985ca151131ccaea",
+      "name": "tests-debug"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "7deabb3ea0f5bf2684c98f688f33b763370b634b024bd87bf8d64be681168a43",
+      "name": "tests-release"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "edd7aeabf7e7da7a3ecf8ada0d64228691550b787f6d111bb50acc23c6065667",
+      "name": "consumer-native"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "aeddf2be33f50a2765890f9fb9b4dc91eff6e5596a9baa8a4d0f7216d637991a",
+      "name": "module-path"
+    },
+    {
+      "exitCode": 1,
+      "expectedFailure": true,
+      "logSHA256": "fd33e369ff2744a350062cd03ea90d9d7f7e454289c765b83b7ee15b563ef9c3",
+      "name": "negative-mutable-subscript"
+    },
+    {
+      "exitCode": 1,
+      "expectedFailure": true,
+      "logSHA256": "0f76f9daa3485723aae9c9cbf11d2a6181f55ba64496019fcdb79ee74c2d278c",
+      "name": "negative-wrong-value"
+    },
+    {
+      "exitCode": 1,
+      "expectedFailure": true,
+      "logSHA256": "8c1996583c1fe4c15a8ca9e233d62d3d80572f6a16c832784864b14cf30defcc",
+      "name": "negative-dictionary-literal"
+    },
+    {
+      "exitCode": 1,
+      "expectedFailure": true,
+      "logSHA256": "ce328d65c136b312c8a4165551cbd7be739e6a9cb6f3c35281ff2a219710a6aa",
+      "name": "negative-unvalidated-literal"
+    },
+    {
+      "exitCode": 1,
+      "expectedFailure": true,
+      "logSHA256": "df77f606946e935d6da1966d7d37188f872e881031ca9d01453cce9c8c359042",
+      "name": "negative-textual-read-no-try"
+    },
+    {
+      "exitCode": 1,
+      "expectedFailure": true,
+      "logSHA256": "a97b1190db4cfe3aee6fac875fa0a8a4f6d5048a70d9ab82382cf2ea389dd30c",
+      "name": "negative-string-subscript-mutable"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "0631f3d8168ccaef3ae56109946c1e8f26d034f0091c07215d8078d1cfa463a6",
+      "name": "builder-experiment"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "symbols"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "name": "docc"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "118a2ce8b0c1ca0990139b20cb9e9ab71ac48a22e985ba280ee86e4f8c180ece",
+      "name": "doc-examples"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "4e51e3ebc5c3a1c472b98c2006b53d24446d7afd2a884fd0c72278136c050d7b",
+      "name": "wasm-build"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "a2e95e05b205a16f4e9faf872f633e15f64c80e86b5dbe9eba8e682c0a66f9e5",
+      "name": "wasm-bin-path"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "79e3f22ca37c7fdf4c29ae3648d6b008c3cb6547260a453409275470919dc674",
+      "name": "wasmkit-version"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "c8a26854c42ca1aac953ae90e6362d6b446d72a34371885b543d9d483afe129b",
+      "name": "wasm-execute"
+    }
+  ],
+  "swift": "Swift version 6.4.2 (swift-6.4.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "symbolCount": 54,
+  "target": {
+    "arch": "x86_64",
+    "compatibilityLibraries": [],
+    "librariesRequireRPath": false,
+    "moduleTriple": "x86_64-unknown-linux-gnu",
+    "openbsdBTCFIEnabled": false,
+    "platform": "linux",
+    "pointerWidthInBits": 64,
+    "pointerWidthInBytes": 8,
+    "triple": "x86_64-unknown-linux-gnu",
+    "unversionedTriple": "x86_64-unknown-linux-gnu"
+  },
+  "wasi": "PASS",
+  "wasmBytes": 7271959,
+  "wasmRuntime": "0.3.1",
+  "wasmSHA256": "31af0dffd6225f6c43bcf916300fa991579e13d4cb38d4f2d1500b37be7e9dfa"
+}

@@ -60,3 +60,10 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Swift-KV qualification outputs
+.swiftpm/
+.qualification/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,5 @@
+import KV
+func invalid(_ key: KVKey) throws {
+    var map = KVMap<Int>()
+    try map.insert("not an integer", for: key)
+}

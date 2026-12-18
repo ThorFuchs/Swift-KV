@@ -1,0 +1,2 @@
+import KV
+let map: KVMap<Int> = ["name": 1]

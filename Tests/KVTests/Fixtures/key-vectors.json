@@ -1,0 +1,19 @@
+[
+  {"id":"ascii","bytes":[97],"accepted":true},
+  {"id":"upper-case","bytes":[65],"accepted":true},
+  {"id":"composed-e-acute","bytes":[195,169],"accepted":true},
+  {"id":"decomposed-e-acute","bytes":[101,204,129],"accepted":true},
+  {"id":"emoji","bytes":[240,159,166,138],"accepted":true},
+  {"id":"leading-slash","bytes":[47,97],"accepted":true},
+  {"id":"space","bytes":[32],"accepted":true},
+  {"id":"numeric-looking","bytes":[48,49],"accepted":true},
+  {"id":"noncharacter","bytes":[239,191,191],"accepted":true},
+  {"id":"empty","bytes":[],"accepted":false,"error":"empty"},
+  {"id":"nul","bytes":[97,0,98],"accepted":false,"error":"nul"},
+  {"id":"invalid-continuation","bytes":[128],"accepted":false,"error":"utf8"},
+  {"id":"overlong-ascii","bytes":[192,175],"accepted":false,"error":"utf8"},
+  {"id":"truncated","bytes":[226,130],"accepted":false,"error":"utf8"},
+  {"id":"surrogate","bytes":[237,160,128],"accepted":false,"error":"utf8"},
+  {"id":"out-of-range","bytes":[244,144,128,128],"accepted":false,"error":"utf8"},
+  {"id":"malformed-with-nul","bytes":[255,0],"accepted":false,"error":"utf8"}
+]

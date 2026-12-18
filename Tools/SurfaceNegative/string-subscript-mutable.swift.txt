@@ -1,0 +1,5 @@
+import KV
+func invalid() {
+    var map = KVMap<Int>()
+    map["key"] = .present(1)
+}

@@ -1,0 +1,5 @@
+import KV
+func invalid() {
+    let map = KVMap<Int>()
+    _ = map["name"]
+}

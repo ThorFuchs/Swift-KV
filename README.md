@@ -1,1 +1,49 @@
 # Swift-KV
+
+Exact key-value mapping for Swift. A small storage-independent semantic layer,
+not a new database, JSON parser or filesystem. Experimental K0.1 candidate.
+
+    import KV
+
+    let composed = try KVKey("é")
+    let decomposed = try KVKey("e\u{301}")
+    var map = KVMap<Int?>()
+    try map.insert(nil, for: composed)
+    try map.insert(42, for: decomposed)
+    precondition(map.count == 2)
+    precondition(map.lookup(composed) == .present(nil))
+    let absent = try KVKey("missing")
+    precondition(map.lookup(absent) == .missing)
+
+Key identity is exact UTF-8; NFC/NFD are distinct, case significant, no NUL,
+nonempty, no path or numeric conversion. A missing association differs from
+a present optional nil/JSON null. Use explicit insert, replace, put and remove; read-only subscripts and validating textual overloads delegate to the same contract.
+Deterministic enumeration uses explicit unsigned UTF-8 order.
+Generic values are not automatically persistent or JSON-encodable.
+
+## Package
+
+Swift tools 6.4, Swift 6 language mode, library product and module KV.
+Declared macOS 15 / iOS 18 floors; SDK qualification deferred. The core is
+standard-library-only and the default package graph has no external dependencies.
+
+- [Developer surface review](Documentation/DEVELOPER-SURFACE.md)
+- [Native Swift authoring profile](Specification/KV-K0.1-Surface.md)
+- [Proposed normative contract](Specification/KV-K0.md)
+- [Architecture and persistence direction](Documentation/ARCHITECTURE.md)
+- [DocC catalog](Sources/KV/KV.docc/KV.md)
+- [Implementation roadmap](ROADMAP.md)
+- [Qualification evidence](Evidence/K01/README.md)
+
+    swift test
+    python3 -B Tools/qualify.py --output-dir .qualification/k01
+
+Qualification pins Swift 6.4.2, strict compiler checks, dependency graph,
+debug/optimized tests, actual external Linux consumer and DocC. To include
+actual WASI witness, provide the matching installed SDK path with
+--wasm-sdk-path. Apple SDKs, JSON/SQLite persistence, CAS and sync are separate
+gates. No stable API or release is implied by K0.1.
+
+## Next
+
+See the [K1 JSON adapter feasibility brief](Handoff/K1-JSON-Adapter.md). The root product remains dependency-free.
