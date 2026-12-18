@@ -1,6 +1,6 @@
 # K1 — JSON exchange and codec feasibility
 
-**Historical kickoff brief.** R0/R1 were subsequently implemented as the
+**Historical kickoff brief.** See the [R2 qualification and API review](../Documentation/K1-R2-REVIEW.md) for current gate status. R0/R1 were subsequently implemented as the
 experimental [KVJSON adapter](../Adapters/KVJSON/README.md). The actual
 [wire profile](../Specification/KV-K1-JSON.md) and
 [R1 receipt](../Evidence/K1/R1/README.md) govern observed scope. No stable wire

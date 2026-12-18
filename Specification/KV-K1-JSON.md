@@ -34,9 +34,14 @@ JSONWriter with scalar object-key order and normalized exact decimal spelling.
 Same admitted semantic map with same limits and writer version MUST yield the
 same bytes, independent of insertion order or numeric lexeme; nested objects
 are compared by their semantic JSON equality, arrays preserve element order.
-Decode(encode(map)) MUST preserve all admitted keys and semantic JSON values,
+For maps admitted by both directional operation profiles, a successful
+decode(encode(map)) MUST preserve all exact keys and semantic JSON values,
 not whitespace, escape spellings, original decimal lexemes or object member
-insertion order. This is not RFC 8785, a cryptographic canonicalization scheme,
+insertion order. Compare ordered association snapshots, not a KVMap equality
+operator; the decoded map receives the codec's mapLimits, not the source map's
+resource profile. Encoding success alone does not establish decoding admission
+(e.g. inputBytes may be smaller than emitted bytes); decoding success alone does
+not establish writing admission (e.g. outputBytes may be smaller). This is not RFC 8785, a cryptographic canonicalization scheme,
 a binary64 conversion or a claim that external parsers preserve exact decimals.
 Determinism is scoped to the pinned writer and successful operations.
 
@@ -79,8 +84,10 @@ failure publishes no partially built result or output bytes.
 KVJSON is separately resolved against the KV core and exact Swift-JSON 1.13.0;
 no external dependency in the root KV graph. No implicit Codable contract,
 persistence, schema registry, transaction, sync, streaming or release
-admission. The package is a repo-local development adapter; independent
-distribution requires separate qualification.
+admission. The nested package is a repo-local development adapter. The published root
+manifest exposes KV only; a source-control dependency on that root does not
+expose KVJSON. Independent distribution requires a separate package root and
+actual remote resolution; a local SCM topology witness is not remote admission.
 
 See [K1 handoff](../Handoff/K1-JSON-Adapter.md), foundation witness suite and
 adapter conformance tests for executable coverage.

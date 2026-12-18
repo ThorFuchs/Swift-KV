@@ -1,0 +1,25 @@
+{
+  "consumer": "PASS",
+  "format": "swift-kv-k1-r2-hybrid-v1",
+  "pins": {
+    "swift-json": "7ee839c95df0f92c93d22e9e26e04f82fd29e83f",
+    "swift-kv": "468458449d6f92bfd7fec24d10967b7883878571",
+    "swift-kv-json": "33acf059931aa49c545d1725b81e9ba9f4e30d98"
+  },
+  "sha256": {
+    "compiler.log": "7c811e5cb6a9cc03cb630c6ee61c720c37c7b659f4664a7244bd4e7e4b753871",
+    "consumer.log": "f3a7e5d532796b183d89ce0f3327da3785bd53a6f69e521fe11136ab524b5fce",
+    "consumer/Package.resolved": "ef90f4ecc9fe53fbc541a709d869b4d15fb1c35554ae83e0f5fcca39541ba5c8",
+    "consumer/Package.swift": "969ebb91bedbb469cb88c221b4c7e7c387a7882a23382350dbc470c824b6e4db",
+    "source/Package.resolved": "aafed02849b55a29a305a88bab1d0804828e6155cd66e2ca7e7b70025677e90e",
+    "source/Package.swift": "843bdc5d38c8b95ff3e10937ed2e36a1723272f28d011ee9ac521e4f8aaf0986",
+    "test-debug.log": "0140745feac9eafc8e9718c5c70edbf790587bd3b512b9b144e3b42ba28974ef",
+    "test-release.log": "9099751e40e83a91bc82be39b6c92f24388349539f1c629f6d56050608ef23eb"
+  },
+  "status": "PASS hybrid qualification; standalone HTTPS publication HOLD",
+  "tests": {
+    "debug": 16,
+    "release": 16
+  },
+  "transport": "disposable file:// KVJSON SCM; real HTTPS core and JSON; dependency cache disabled"
+}

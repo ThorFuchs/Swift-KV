@@ -1,0 +1,41 @@
+{
+  "appleCorrected": {
+    "commit": "d459c28844fcced4911091593cdf1d93a446627f",
+    "run": 50380749592,
+    "status": "QUEUED at last observation; no runtime claim"
+  },
+  "appleInitial": "HOLD selected 6.4.0 not 6.4.2",
+  "baseline": "468458449d6f92bfd7fec24d10967b7883878571",
+  "baselineTree": "b8088662187c1c8b5ef7883bbb30e64d1a12ff77",
+  "format": "swift-kv-k1-r2-review-v1",
+  "k1Overall": "HOLD",
+  "k2": "WAIT",
+  "linuxRegression": "PASS",
+  "localSCM": "PASS",
+  "r2ApiReview": "PASS candidate; 32 identical declarations; no production API changes",
+  "receiptsSHA256": {
+    "apple-initial-macos.json": "b80420efbd27349396af6eb91acf7a5b8217ca04a4bdcd73dbe0eaac9cb1a5bd",
+    "linux-regression.json": "3917c7b2514b6318fe10867a6219802ec305980bb47fc10f7792aa8d271799b6",
+    "local-scm.json": "ac8b5346ab7f2d8e8238adfa352c8ffefe7fb634ea3ceda68812bf7d2bcec735",
+    "public-api.json": "26f409977a1680a4388eb2ae7aba95d6c1c8431ae4dbc446c9b4d4a3d633e20d",
+    "remote-core.json": "2845c1f123fe02195d385a27410ad2a6cf099ad28378b0ba02500140e1158cb3",
+    "standalone-hybrid.json": "cf48472df4e6d14553544bf289c95986f4fdb0d23afa72a1c52f7755ab5b6aa1"
+  },
+  "rootHTTPS": "PASS",
+  "sourceSHA256": {
+    ".github/workflows/k1-r2-apple.yml": "d2cf30c3e9061a2b4a064a3b5bf4695ed5bc5c568476864e98bb22e9636d9d47",
+    "Adapters/KVJSON/Package.swift": "976d6dde4ea73473d76ab9d95e70257ac1e6c007e7303a257c7f27312ed508d8",
+    "Adapters/KVJSON/Sources/KVJSON/KVJSON.swift": "137c39d20dd325e0257b71c3dbdfb53d59e65ef909dcdfe36185b2acc29d7621",
+    "Documentation/K1-R2-REVIEW.md": "87d332395d973659d8cc853ef6f88fe1e716cde9efb83ffc29948e3cda99f71a",
+    "Package.swift": "ab5dc2806e9199adafa12597f9ad54e8890dd859906e28bc660395ca5f0104ce",
+    "Specification/KV-K1-JSON.md": "e7b0107b4f5711b748f423ab8e6aaee789af2f6faca5ef170bf084e7edd9b334",
+    "Tools/K1R2/Consumer.swift": "b69943c14c8c70a22fc4c11d85eb26ff72a6b104813bb0edeb3ba6bf0916c030",
+    "Tools/K1R2/StandalonePackage.swift.txt": "843bdc5d38c8b95ff3e10937ed2e36a1723272f28d011ee9ac521e4f8aaf0986",
+    "Tools/K1R2/apple.py": "b0ae0ede4973ecc0865359b5a47ca6b3fd12cd1b4749948c6206bc88f86e739e",
+    "Tools/K1R2/distribution.py": "6dfa9d2ec1bd7b2bba457a774783fe9d445af79ba8685414be7d6c527d218f9d",
+    "Tools/K1R2/remote-core.sh": "c938142498176667e19f4099b170d5ae7c1562f0846130f61987ebc09123b31b",
+    "Tools/K1R2/standalone-hybrid.sh": "f5ca468282090dc0a5e0ceb396b36507705421c49afeb13006a47f97e09c63b5"
+  },
+  "standaloneAdapterHTTPS": "HOLD owner provisioned remote package root absent",
+  "standaloneHybrid": "PASS"
+}

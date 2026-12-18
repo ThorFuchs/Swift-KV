@@ -1,0 +1,41 @@
+{
+  "architecture": "arm64",
+  "format": "swift-kv-k1-r2-apple-v1",
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "lane": "macos",
+  "notAdmitted": [
+    "physical iOS device execution",
+    "minimum OS runtime unless explicitly observed",
+    "App Store/distribution",
+    "K2"
+  ],
+  "reason": "RuntimeError: exact Swift 6.4.2 not selected",
+  "recordedAtUTC": "2026-12-18T20:18:10.883337+00:00",
+  "sourceCommit": "eb59d5f3eb0def6cc8431afd357e1e608931b8de",
+  "sourceStatusBefore": "",
+  "sourceTree": "ae1e6799dcbb34dce38d49d10ff40d12e6fc1f15",
+  "status": "HOLD",
+  "steps": [
+    {
+      "exitCode": 0,
+      "logSHA256": "1a92b41b3b721a2116aa29fdcdf821c702b84b464ebdac939591425ed60a4303",
+      "name": "commit"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "ef7f7ccd3a2db838827f857befb99cf7945d604b46a5a33e26de9f99184fe1f4",
+      "name": "tree"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "git-status"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc",
+      "name": "compiler"
+    }
+  ],
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+}

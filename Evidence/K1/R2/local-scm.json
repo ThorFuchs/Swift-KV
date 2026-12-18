@@ -1,0 +1,154 @@
+{
+  "actualResolvedPins": {
+    "swift-json": {
+      "revision": "7ee839c95df0f92c93d22e9e26e04f82fd29e83f",
+      "version": "1.13.0"
+    },
+    "swift-kv": {
+      "revision": "083e93795f3d960779f1bde0dbcb40fce0cade86"
+    },
+    "swift-kv-json": {
+      "revision": "9ec6bb2a3d6e4e5fe1be31d1e277c828da482389"
+    }
+  },
+  "apiReviewWitness": "PASS",
+  "coreSCMConsumer": "PASS",
+  "format": "swift-kv-k1-r2-distribution-v1",
+  "jsonPin": "7ee839c95df0f92c93d22e9e26e04f82fd29e83f",
+  "localR1": "083e93795f3d960779f1bde0dbcb40fce0cade86",
+  "negativeCompileWitnesses": [
+    "wrong-map-type",
+    "missing-try",
+    "immutable-limits"
+  ],
+  "nestedRemoteProduct": "FAIL: repository root exposes KV only (expected witnessed rejection)",
+  "notAdmitted": [
+    "remote HTTPS adapter consumption",
+    "new public repository",
+    "stable release",
+    "K2"
+  ],
+  "publishedR1": "468458449d6f92bfd7fec24d10967b7883878571",
+  "publishedR1Tree": "b8088662187c1c8b5ef7883bbb30e64d1a12ff77",
+  "recordedAtUTC": "2026-12-18T20:21:09.404874+00:00",
+  "standaloneSCMConsumer": "PASS",
+  "status": "PASS: local SCM topology and API witnesses; remote distribution HOLD",
+  "steps": [
+    {
+      "exitCode": 0,
+      "logSHA256": "7c811e5cb6a9cc03cb630c6ee61c720c37c7b659f4664a7244bd4e7e4b753871",
+      "name": "compiler"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "a99293f19cf975e1cc48407662ce89865777a0c019df7df763885cea166d9fba",
+      "name": "core-revision"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "4ed6dd6a1080a1d9edae9f9fde662880a6b7afece391e03e74e03bf603f6a30f",
+      "name": "core-tree"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "91a16dfe3093475750be5ffbc692de171c2face01d6395fe2a5fbcba84c7e1ec",
+      "name": "json-tag"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "dea88e755b1da4aa6f7920b23e7fbddea330048174429079edb7f50c59c6f162",
+      "name": "clone-core"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "a0c7fff9d114cf8000c8a1043fe39bc983043fd49be6786677346daa310e5d16",
+      "name": "clone-json"
+    },
+    {
+      "exitCode": 1,
+      "expectedRejection": true,
+      "logSHA256": "5ac4724b477cf05a402cfef23532c6b8a112f9efcbc4d0293c03ff624fbef48b",
+      "name": "nested-product-rejection"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "5d73586767013a4598f08525edcca3310d004fc12da3aad52db6acdde05cf396",
+      "name": "core-scm-consumer"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "adapter-diff"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "8ae2d94a3c03cabd4139f9384c1caaccc73533223de5cf6c5c2d59bac93bf7d5",
+      "name": "standalone-init"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "standalone-add"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "b0ee1d56a88f439214f68d1d91a1b631be91681186d62a824ac9e57cedcb4852",
+      "name": "standalone-commit"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "42aed97c32f689f6a47412c22b67fba5a3bb0230c47dd199765b0cf5aa5794d4",
+      "name": "standalone-revision"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "853f3fb259e40415193f7338c9b4ba3ddde3c8dc7349172cdadb4aa1458467cb",
+      "name": "clone-standalone"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e33cfe61a397369cefaf872aa97ba644e08e37ea6189b5aebcb76ec7c3de269a",
+      "name": "adapter-scm-consumer"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "a99293f19cf975e1cc48407662ce89865777a0c019df7df763885cea166d9fba",
+      "name": "checkout-swift-kv"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "91a16dfe3093475750be5ffbc692de171c2face01d6395fe2a5fbcba84c7e1ec",
+      "name": "checkout-swift-json"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "42aed97c32f689f6a47412c22b67fba5a3bb0230c47dd199765b0cf5aa5794d4",
+      "name": "checkout-swift-kv-json"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "ad12c29c1c75b6f04342d881747e8da7ca18ceb43224bdf1566d04880574c0ec",
+      "name": "build-path"
+    },
+    {
+      "exitCode": 1,
+      "expectedRejection": true,
+      "logSHA256": "7e979a2656ba1ecc2ac9be4ea14fc388f5be8b87a7b52ab7f142293451d7ccd4",
+      "name": "negative-wrong-map-type"
+    },
+    {
+      "exitCode": 1,
+      "expectedRejection": true,
+      "logSHA256": "c4f0e2dfeff3f6397a3d125c74fb01bef4d7b8dc5b59420d54bbc3da806c1b04",
+      "name": "negative-missing-try"
+    },
+    {
+      "exitCode": 1,
+      "expectedRejection": true,
+      "logSHA256": "d3ab21834a355c5e4bc064ed9b20e05025876e2d0c62051a66ace2be40ae41aa",
+      "name": "negative-immutable-limits"
+    }
+  ],
+  "swift": "Swift version 6.4.2 (swift-6.4.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "transport": "file:// actual SwiftPM source-control resolution; not GitHub HTTPS"
+}

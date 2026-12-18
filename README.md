@@ -51,3 +51,5 @@ resolved Swift package using exact Swift-JSON 1.13.0. See the [versioned exchang
 contract](Specification/KV-K1-JSON.md) and [K1 handoff](Handoff/K1-JSON-Adapter.md).
 The root product remains dependency-free. No stable distribution or persistence
 contract is implied.
+
+K1-R2: [API review and distribution/Apple qualification gates](Documentation/K1-R2-REVIEW.md). K2 remains on hold until actual remote distribution and Apple evidence.

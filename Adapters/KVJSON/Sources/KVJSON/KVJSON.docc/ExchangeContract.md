@@ -18,3 +18,9 @@ budget, not one shared cumulative budget across the adapter. Sorting,
 intermediate snapshots and copying result bytes carry additional finite
 allocation cost. The API does not promise streaming, hard RSS, or a time limit.
 Errors expose stable categories and entry indices without rejected content.
+
+The round-trip assertion compares exact sorted associations, not original
+map limits: decode creates a map configured with the codec's map limits.
+It applies when both directional operations succeed. A tighter input ceiling
+can reject a successful export; a tighter output ceiling can reject a
+successfully imported map. Neither direction silently changes the value.
