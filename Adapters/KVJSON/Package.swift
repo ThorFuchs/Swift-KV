@@ -15,6 +15,10 @@ let package = Package(
             .product(name: "KV", package: "Swift-KV"),
             .product(name: "JSON", package: "Swift-JSON")
         ]),
+        .testTarget(name: "KVJSONTests", dependencies: [
+            "KVJSON", .product(name: "KV", package: "Swift-KV"),
+            .product(name: "JSON", package: "Swift-JSON")
+        ], resources: [.copy("Fixtures")]),
         .testTarget(name: "KVJSONFoundationTests", dependencies: [
             .product(name: "KV", package: "Swift-KV"),
             .product(name: "JSON", package: "Swift-JSON")

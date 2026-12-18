@@ -46,4 +46,8 @@ gates. No stable API or release is implied by K0.1.
 
 ## Next
 
-See the [K1 JSON adapter feasibility brief](Handoff/K1-JSON-Adapter.md). The root product remains dependency-free.
+The experimental [KVJSON adapter](Adapters/KVJSON/README.md) is a separately
+resolved Swift package using exact Swift-JSON 1.13.0. See the [versioned exchange
+contract](Specification/KV-K1-JSON.md) and [K1 handoff](Handoff/K1-JSON-Adapter.md).
+The root product remains dependency-free. No stable distribution or persistence
+contract is implied.

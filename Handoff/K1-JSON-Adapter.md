@@ -1,7 +1,10 @@
 # K1 — JSON exchange and codec feasibility
 
-**Status:** ready for a scoped implementation/qualification session; design
-hypothesis, not a standardized wire format or admitted adapter.
+**Historical kickoff brief.** R0/R1 were subsequently implemented as the
+experimental [KVJSON adapter](../Adapters/KVJSON/README.md). The actual
+[wire profile](../Specification/KV-K1-JSON.md) and
+[R1 receipt](../Evidence/K1/R1/README.md) govern observed scope. No stable wire
+format, released standalone adapter or Apple runtime qualification is implied.
 **Baseline:** exact K0.1 source-bound candidate in this repository. Read
 `AGENTS.md`, the [semantic contract](../Specification/KV-K0.md),
 [authoring profile](../Specification/KV-K0.1-Surface.md), and
