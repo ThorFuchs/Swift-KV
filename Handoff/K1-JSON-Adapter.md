@@ -1,6 +1,6 @@
 # K1 — JSON exchange and codec feasibility
 
-**Historical kickoff brief.** See the [R2 qualification and API review](../Documentation/K1-R2-REVIEW.md) for current gate status. R0/R1 were subsequently implemented as the
+**Historical kickoff brief.** The owner-provisioned standalone successor is [Swift-KV-JSON PR #1](https://github.com/ThorFuchs/Swift-KV-JSON/pull/1); source/test/DocC migration is byte-identical. Treat this nested adapter as frozen qualification provenance, not another maintained implementation. See the [R2 qualification and API review](../Documentation/K1-R2-REVIEW.md) for current gate status. R0/R1 were subsequently implemented as the
 experimental [KVJSON adapter](../Adapters/KVJSON/README.md). The actual
 [wire profile](../Specification/KV-K1-JSON.md) and
 [R1 receipt](../Evidence/K1/R1/README.md) govern observed scope. No stable wire
