@@ -4,6 +4,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import platform
 import re
@@ -47,6 +48,29 @@ def main():
         print("PASS", label, flush=True)
         return log.decode("utf-8", errors="replace")
 
+    def structured(label, command, key, cwd=ROOT):
+        # xcodebuild -list -json can precede JSON with package-resolution chatter.
+        # Admit exactly one complete JSON object with the requested key; retain
+        # the full raw tool output and reject ambiguous/missing data.
+        log = run(label, command, cwd=cwd)
+        decoder = json.JSONDecoder()
+        try:
+            obj = json.loads(log)
+        except ValueError:
+            obj = None
+        if isinstance(obj, dict) and any(k in obj for k in key):
+            return obj
+        values = []
+        for match in re.finditer(r"(?m)^\{", log):
+            try:
+                obj, end = decoder.raw_decode(log, match.start() + len(match.group()) - 1)
+            except ValueError:
+                continue
+            if isinstance(obj, dict) and any(k in obj for k in key):
+                values.append(obj)
+        require(len(values) == 1, f"{label}: expected exactly one matching JSON object")
+        return values[0]
+
     def checkout(label, parent):
         candidates = [p for p in parent.iterdir() if p.name.lower() == "swift-json"]
         require(len(candidates) == 1, "one actual Swift-JSON checkout required")
@@ -66,7 +90,9 @@ def main():
         report["sourceStatusBefore"] = run("git-status", ["git", "status", "--porcelain", "--untracked-files=no"])
         require(not report["sourceStatusBefore"], "Apple replay requires clean tracked tree")
         require(platform.system() == "Darwin" and platform.machine() == "arm64", "real Apple Silicon host required")
+        report["developerDir"] = os.environ.get("DEVELOPER_DIR")
         report["swift"] = run("compiler", ["xcrun", "swift", "--version"]).strip()
+        print(report["swift"], flush=True)
         require(re.search(r"Swift version 6\.4\.2(?:\s|$)", report["swift"]), "exact Swift 6.4.2 not selected")
         report["xcode"] = run("xcode", ["xcodebuild", "-version"]).strip()
         report["macOS"] = run("macos-version", ["sw_vers"]).strip()
@@ -75,7 +101,7 @@ def main():
         report["status"] = "FAIL"
         report["tests"] = {}
         if args.lane == "macos":
-            root_manifest = json.loads(run("root-manifest", ["xcrun", "swift", "package", "dump-package"]))
+            root_manifest = structured("root-manifest", ["xcrun", "swift", "package", "dump-package"], ["dependencies"])
             require(not root_manifest["dependencies"], "root gained dependencies")
             for name, path, count in [("core", ROOT, 14), ("adapter", ADAPTER, 16)]:
                 scratch = out / (name + "-build")
@@ -98,17 +124,19 @@ def main():
         else:
             report["iOSSDK"] = run("ios-sdk", ["xcrun", "--sdk", "iphoneos", "--show-sdk-version"]).strip()
             report["simulatorSDK"] = run("sim-sdk", ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"]).strip()
-            devices = json.loads(run("simulators", ["xcrun", "simctl", "list", "devices", "available", "-j"]))["devices"]
+            devices = structured("simulators", ["xcrun", "simctl", "list", "devices", "available", "-j"], ["devices"])["devices"]
+            sdk_runtime = tuple(int(x) for x in report["simulatorSDK"].split(".")[:2])
             choices = [(tuple(int(x) for x in runtime.split("iOS-")[-1].split("-")), device)
                        for runtime, entries in devices.items() if "iOS-" in runtime
                        for device in entries if device.get("isAvailable") and device["name"].startswith("iPhone")]
-            require(choices, "no available iPhone simulator")
+            choices = [pair for pair in choices if pair[0][:2] == sdk_runtime]
+            require(choices, "no available iPhone simulator matching the selected iOS simulator SDK")
             runtime, device = max(choices, key=lambda pair: pair[0])
             report["simulator"] = {"runtime": ".".join(map(str, runtime)), "name": device["name"], "udid": device["udid"]}
             for name, path, schemes, count in [
                 ("core", ROOT, ["Swift-KV-Package", "KV", "Swift-KV"], 14),
                 ("adapter", ADAPTER, ["KVJSON-Package", "KVJSON"], 16)]:
-                listing = json.loads(run(name + "-schemes", ["xcodebuild", "-list", "-json"], cwd=path))
+                listing = structured(name + "-schemes", ["xcodebuild", "-list", "-json"], ["workspace", "project"], cwd=path)
                 available = listing.get("workspace", listing.get("project", {})).get("schemes", [])
                 scheme = next((s for s in schemes if s in available), None)
                 require(scheme, f"no matching package scheme: {available}")
@@ -123,8 +151,9 @@ def main():
                         "platform=iOS Simulator,id=" + device["udid"], "-derivedDataPath",
                         out / (name + "-sim-build"), "-parallel-testing-enabled", "NO",
                         "-resultBundlePath", bundle, "test"], cwd=path)
-                    summary = json.loads(run(label + "-summary", ["xcrun", "xcresulttool", "get",
-                                                  "test-results", "summary", "--path", bundle]))
+                    summary = structured(label + "-summary", ["xcrun", "xcresulttool", "get",
+                                                  "test-results", "summary", "--format", "json", "--path", bundle],
+                                                  ["totalTestCount"])
                     require(summary.get("totalTestCount") == count and summary.get("passedTests") == count
                             and summary.get("failedTests") == 0 and summary.get("skippedTests") == 0,
                             f"unexpected simulator test summary: {summary}")
