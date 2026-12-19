@@ -1,0 +1,14 @@
+{
+  "apple": "HOLD pending actual results",
+  "evidenceCommit": "47a84dec50cb27b701a5f03436781b9c59b51e1a",
+  "format": "swift-kv-k1-r2-standalone-pointer-v1",
+  "k1Overall": "HOLD",
+  "k2": "WAIT",
+  "pullRequest": 1,
+  "qualifiedCandidate": "cf098d8c98d928b035c95fd72ab6e33ace7c3504",
+  "qualifiedTree": "2b59e80f9af7c036bc59a64a089cb8d0e92f61d3",
+  "receiptSHA256": "76006a70829050c492749a22ea672e0e2627989f82d83599beb6fda954db6f55",
+  "receiptURL": "https://github.com/ThorFuchs/Swift-KV-JSON/blob/47a84dec50cb27b701a5f03436781b9c59b51e1a/Evidence/K1-R2/remote-qualification.json",
+  "remoteAdapterHTTPS": "PASS candidate revision",
+  "standaloneRepository": "ThorFuchs/Swift-KV-JSON"
+}

@@ -46,4 +46,12 @@ gates. No stable API or release is implied by K0.1.
 
 ## Next
 
-See the [K1 JSON adapter feasibility brief](Handoff/K1-JSON-Adapter.md). The root product remains dependency-free.
+The experimental [KVJSON adapter](Adapters/KVJSON/README.md) is a separately
+resolved Swift package using exact Swift-JSON 1.13.0. See the [versioned exchange
+contract](Specification/KV-K1-JSON.md) and [K1 handoff](Handoff/K1-JSON-Adapter.md).
+The root product remains dependency-free. No stable distribution or persistence
+contract is implied.
+
+K1-R2: [API review and distribution/Apple qualification gates](Documentation/K1-R2-REVIEW.md). Standalone remote distribution now [PASS at an exact candidate revision](https://github.com/ThorFuchs/Swift-KV-JSON/blob/47a84dec50cb27b701a5f03436781b9c59b51e1a/Evidence/K1-R2/remote-qualification.json); K2 remains on hold until actual Apple evidence.
+
+**Standalone KVJSON candidate:** [Swift-KV-JSON](https://github.com/ThorFuchs/Swift-KV-JSON/pull/1) is the owner-provisioned successor package root. The nested adapter on this draft branch is frozen qualification provenance; do not evolve it as a second implementation. The core product and dependency graph remain independent.

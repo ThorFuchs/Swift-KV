@@ -1,0 +1,27 @@
+{
+  "baseline": "e702161f9637fd42065d7dea92131c7f047e93c9",
+  "compilerArchiveSHA256": "2e9ebec040ad459dd89a6d093a02d8314939135104850fae4d5c0f174fb3ba8c",
+  "format": "swift-kv-k1-r0-v1",
+  "foundationTests": 4,
+  "jsonPin": {
+    "identity": "swift-json",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+    "state": {
+      "revision": "7ee839c95df0f92c93d22e9e26e04f82fd29e83f",
+      "version": "1.13.0"
+    }
+  },
+  "logSHA256": "447a950783edfb9291e43c1816938d8beb12b0bac7e598182f193ec93218c9e9",
+  "scope": "independent Swift-JSON dependency witnesses; adapter implementation not yet admitted",
+  "sourceSHA256": {
+    "Adapters/KVJSON/Package.resolved": "b476cb4c295168ff6fad3c3347046f256464a1d2584fa51c812c320a15c730c3",
+    "Adapters/KVJSON/Package.swift": "6702ad32f2b6ac9f997c7cafda3463e245522d1c72a0b26f331f0364acf4a362",
+    "Adapters/KVJSON/Tests/KVJSONFoundationTests/FoundationTests.swift": "ff5f740722aedce9e6f1a335a82bf9d502b0e981d751c9284f771de10c3f6e95",
+    "Specification/KV-K1-JSON.md": "0b5d5362e8fd170c82c19a6499454feb8eb3156481baa014fdf4ae708faec6be"
+  },
+  "status": "PASS",
+  "strictConcurrency": true,
+  "strictMemorySafety": true,
+  "toolchain": "Swift 6.4.2 RELEASE x86_64-unknown-linux-gnu"
+}

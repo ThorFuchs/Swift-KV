@@ -1,0 +1,19 @@
+{
+  "adapterRemote": "HOLD",
+  "core": "PASS",
+  "format": "swift-kv-k1-r2-remote-core-v1",
+  "kvjsonProductAtCoreRoot": "REJECTED as expected",
+  "revision": "468458449d6f92bfd7fec24d10967b7883878571",
+  "sha256": {
+    "compiler.log": "7c811e5cb6a9cc03cb630c6ee61c720c37c7b659f4664a7244bd4e7e4b753871",
+    "core-checkout.log": "82072861cc2b3f4af0f6d9432471abf990fae53ba3101d156902ba8759919b71",
+    "core.log": "754ec3480dbf9814bf28fa9106d9ce4af41cbf0f4819130113a56f5a58f23e01",
+    "core/Package.resolved": "c998331405f370f7bd1d88ccfdc79ba3703b218b3f60fe3162dcc38963073da7",
+    "core/Package.swift": "f94d430c9b6a52652b1d85a012ac4a18c820e57fd696ab7d707d041185632e27",
+    "negative.log": "ebc524fdeb96900c68da39ed2033b1b49f912196962133ff28d199de78b0d154",
+    "negative/Package.resolved": "71fb0f1893164423c35cc9426c55275bbf7186584334ac78f3776a94204000d1",
+    "negative/Package.swift": "881931131dd16148486c7c23327b804d2f623f302bdb1d165022518deff848e5"
+  },
+  "transport": "HTTPS; no dependency cache",
+  "tree": "b8088662187c1c8b5ef7883bbb30e64d1a12ff77"
+}
