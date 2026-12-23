@@ -5,7 +5,7 @@
 | K0 | Byte-exact key, lookup and finite generic map, portable key corpus, docs and external consumer | Candidate, explicit limits/provisional surface |
 | K0.1 | Native developer surface; read-only subscripts, validating textual shorthands, negative compilation and builder comparison | Candidate additive profile, no public builder |
 | K1 | [Spec/API review, reference fixtures, optional KVJSON versioned codec/exchange](Handoff/K1-JSON-Adapter.md) | R0/R1 native candidate; exact released Swift-JSON; independent package and receipt; R2 API review, local and [standalone remote HTTPS candidate PASS](https://github.com/ThorFuchs/Swift-KV-JSON/blob/47a84dec50cb27b701a5f03436781b9c59b51e1a/Evidence/K1-R2/remote-qualification.json); Apple qualification PASS ([macOS](Evidence/K1/R2/apple-macos.json), [iOS simulator](Evidence/K1/R2/apple-ios.json)); K1 admission is the owner's decision |
-| K2 | Optional KVSQLite transaction adapter | HOLD until K1-R2 admission. Scoped BLOB keys, exact portable JSON payload, unique constraints, typed failure, native tests and rollback, no shipping core dependency changes |
+| K2 | [Optional KVSQLite adapter](Adapters/KVSQLite/README.md) with its [storage profile](Specification/KV-K2-SQLite.md) | Started 2026-12-23 on the owner's request. Experimental candidate: nested package with exact Swift-JSON 1.13.0 and Swift-SQLite 1.7.0; standalone distribution and release not admitted |
 | K3 | Platform, performance, distribution and API review | macOS/iOS SDK/floors/runtime, Linux/WASI retest, representative actual workloads, optional graph and stable API review |
 | Later | CAS/revisions, persistent batch APIs, streaming enumeration, sync | Only on explicit requirements and separate atomicity/capability contracts |
 
@@ -14,4 +14,4 @@ automatically persisted generic values, or release commitment.
 
 K0 and K0.1 are source-qualified candidates; the public bootstrap preserves the
 K0.1 receipt. K1-R0/R1 adds the optional codec candidate and explicit exchange profile.
-No SQLite persistence adapter or stable release is admitted.
+K2 adds the SQLite adapter candidate. No stable release is admitted.
