@@ -9,7 +9,7 @@
 | R2-A public API and semantic review | PASS within the existing K1 candidate contract; no source-level API change |
 | R2-B distribution topology | PASS via independently resolved disposable Git SCM package repositories, real HTTPS core proof, and standalone-root hybrid tests |
 | R2-B true remote KVJSON distribution | HOLD — separate package root must be provisioned and actual HTTPS consumption proven |
-| R2-C Apple SDK/runtime | HOLD until exact Swift 6.4.2 real Apple lane receipts are returned and checked |
+| R2-C Apple SDK/runtime | PASS on macOS 27.0.1 and the iOS 27.2 simulator with Swift 6.4.2; see the closure checklist |
 | K1 admission / K2 | HOLD — do not start SQLite implementation |
 
 Baseline: published R1 commit `468458449d6f92bfd7fec24d10967b7883878571`;
