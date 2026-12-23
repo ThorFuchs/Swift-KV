@@ -163,10 +163,8 @@ def main():
             scheme = next((s for s in ("KVSQLite-Package", "KVSQLite") if s in schemes), None)
             require(scheme, f"no package scheme: {schemes}")
             common = ["xcodebuild", "-scheme", scheme, "-clonedSourcePackagesDirPath", out / "clones",
-                      "CODE_SIGNING_ALLOWED=NO", "SWIFT_STRICT_CONCURRENCY=complete",
-                      # Xcode suppresses warnings in remote packages, which conflicts with -Werror.
-                      "SWIFT_SUPPRESS_WARNINGS=NO",
-                      "OTHER_SWIFT_FLAGS=$(inherited) -strict-memory-safety -Werror StrictMemorySafety"]
+                      # The manifest makes memory-safety warnings errors for the adapter's own code.
+                      "CODE_SIGNING_ALLOWED=NO", "SWIFT_STRICT_CONCURRENCY=complete"]
             for mode in ("Debug", "Release"):
                 label = "simulator-" + mode.lower()
                 bundle = out / (label + ".xcresult")

@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
+// These apply to the adapter alone. A command-line flag would reach the dependencies too.
+let strict: [SwiftSetting] = [.strictMemorySafety(), .treatWarning("StrictMemorySafety", as: .error)]
+
 let package = Package(
     name: "KVSQLite",
     platforms: [.macOS(.v15), .iOS(.v18)],
@@ -16,13 +19,13 @@ let package = Package(
             .product(name: "KV", package: "Swift-KV"),
             .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "SQLiteSwift", package: "Swift-SQLite")
-        ]),
+        ], swiftSettings: strict),
         .testTarget(name: "KVSQLiteTests", dependencies: [
             "KVSQLite",
             .product(name: "KV", package: "Swift-KV"),
             .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "SQLiteSwift", package: "Swift-SQLite")
-        ])
+        ], swiftSettings: strict)
     ],
     swiftLanguageModes: [.v6]
 )
