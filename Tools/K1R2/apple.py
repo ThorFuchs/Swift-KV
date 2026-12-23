@@ -126,8 +126,11 @@ def main():
             report["simulatorSDK"] = run("sim-sdk", ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"]).strip()
             devices = structured("simulators", ["xcrun", "simctl", "list", "devices", "available", "-j"], ["devices"])["devices"]
             sdk_runtime = tuple(int(x) for x in report["simulatorSDK"].split(".")[:2])
-            choices = [(tuple(int(x) for x in runtime.split("iOS-")[-1].split("-")), device)
-                       for runtime, entries in devices.items() if "iOS-" in runtime
+            # Device-specific runtimes such as "iOS-27-2-iPhone19-4" are not general iOS runtimes.
+            matches = [(re.fullmatch(r"com\.apple\.CoreSimulator\.SimRuntime\.iOS-(\d+(?:-\d+)+)", runtime), entries)
+                       for runtime, entries in devices.items()]
+            choices = [(tuple(int(x) for x in match.group(1).split("-")), device)
+                       for match, entries in matches if match
                        for device in entries if device.get("isAvailable") and device["name"].startswith("iPhone")]
             choices = [pair for pair in choices if pair[0][:2] == sdk_runtime]
             require(choices, "no available iPhone simulator matching the selected iOS simulator SDK")
@@ -143,6 +146,8 @@ def main():
                 clones = out / (name + "-clones")
                 common = ["xcodebuild", "-scheme", scheme, "-clonedSourcePackagesDirPath", clones,
                           "CODE_SIGNING_ALLOWED=NO", "SWIFT_STRICT_CONCURRENCY=complete",
+                          # Xcode suppresses warnings in remote packages, which conflicts with -Werror.
+                          "SWIFT_SUPPRESS_WARNINGS=NO",
                           "OTHER_SWIFT_FLAGS=$(inherited) -strict-memory-safety -Werror StrictMemorySafety"]
                 for mode in ("Debug", "Release"):
                     label = name + "-sim-" + mode.lower()
