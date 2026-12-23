@@ -155,6 +155,9 @@ silently. A failing actual build/test is FAIL and needs diagnosis.
 - [x] Published KV remote positive/negative consumers and hybrid standalone root with real remote core/JSON pins (16/16 Debug/Release and consumer)
 - [ ] Owner provisions independent remote package root and authorizes distribution topology
 - [ ] Exact remote SwiftPM resolve/build/run in clean checkout, graph and actual pin evidence
-- [ ] Actual macOS and iOS lane receipts, review failures and observed runtime floors
+- [x] Actual macOS and iOS lane receipts: [macOS 27.0.1](../Evidence/K1/R2/apple-macos.json) and
+  [iOS 27.2 simulator](../Evidence/K1/R2/apple-ios.json) PASS at `70e30cafb700dc6928150a210dfd54de560dfd15`
+  ([run 51348244899](https://github.com/ThorFuchs/Swift-KV/actions/runs/51348244899)). Earlier failures were
+  harness defects. macOS 15, iOS 18 and physical devices were not observed at runtime.
 - [ ] Owner review of final documented experimental API/release scope
 - [ ] K1 admission decision; only then K2

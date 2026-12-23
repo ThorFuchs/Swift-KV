@@ -1,0 +1,158 @@
+{
+  "architecture": "arm64",
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "deviceSDKCompile": "PASS",
+  "format": "swift-kv-k1-r2-apple-v1",
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "iOSSDK": "27.2",
+  "lane": "ios",
+  "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+  "macSDK": "27.2",
+  "notAdmitted": [
+    "physical iOS device execution",
+    "minimum OS runtime unless explicitly observed",
+    "App Store/distribution",
+    "K2"
+  ],
+  "recordedAtUTC": "2026-12-23T13:58:14.891263+00:00",
+  "simulator": {
+    "name": "iPhone 18 Pro Max",
+    "runtime": "27.2",
+    "udid": "8032D466-0CD8-413E-84DF-4E303703E126"
+  },
+  "simulatorSDK": "27.2",
+  "sourceCommit": "70e30cafb700dc6928150a210dfd54de560dfd15",
+  "sourceStatusBefore": "",
+  "sourceTree": "2e58fb335b08525a3d8ebb97141bae93bd561835",
+  "status": "PASS",
+  "steps": [
+    {
+      "exitCode": 0,
+      "logSHA256": "b7814ba20f184a2473c0d809ef11837acc2f4df64d459ebefc018987e75dbea0",
+      "name": "commit"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "6d9f87a7ca61ff28e56b378dc9b178ae55ddae92df404a15794531085a2566f7",
+      "name": "tree"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "git-status"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "name": "compiler"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "name": "xcode"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+      "name": "macos-version"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "53e1ae253beb3b8a3b99dd2d4ec1eb641d392378329fcdccb560779fdf46de0b",
+      "name": "mac-sdk"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "53e1ae253beb3b8a3b99dd2d4ec1eb641d392378329fcdccb560779fdf46de0b",
+      "name": "ios-sdk"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "53e1ae253beb3b8a3b99dd2d4ec1eb641d392378329fcdccb560779fdf46de0b",
+      "name": "sim-sdk"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "22826b574498bbb71e365f11e4a2898eada82380e563a4cc6133e9d956df926b",
+      "name": "simulators"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "9d67d9f1a84eb397093763af6033c58315e0b49d0a5d22a9d052b9a88014b8d9",
+      "name": "core-schemes"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "2a816ce23d9f701c4ff954043eb502fb530335d6d75f9738f02511733b68393a",
+      "name": "core-sim-debug"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "244cf253fbc237140a480bc0584d1ff54ea15104e43be61f5c7300946b148f7e",
+      "name": "core-sim-debug-summary"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "06027e407eed3fb4dbba59ca1ba1f790fde6221b26461d8886863eddcb484dda",
+      "name": "core-sim-release"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "48172110caf5140a78fb569ac657a9c61d70c74fe41488b12bd31dda38163fb1",
+      "name": "core-sim-release-summary"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "cee7e3f2bdc368680dafffad54f9d89bc7986398f4ccc4ee87b8a398edcdea1c",
+      "name": "core-device-release"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "bf98c0c51b22f54153b201dabb732edf19bdcfbbf42fd2f91c81f2faee7ddbc7",
+      "name": "adapter-schemes"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "d940ce0c1cbaf6db46bc61094a250465ede6e5e3991610f2aae6a2a7804b5865",
+      "name": "adapter-sim-debug"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "b2048d30dc2876477e329e4a1c910ea8ad73817d28624cb2671b35d1d32482f9",
+      "name": "adapter-sim-debug-summary"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "380ac7fe465a82cec6b37727690435c2c811a94eb35cbdd70c42428e3376a5e2",
+      "name": "adapter-sim-release"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "41858a0a659e1125c453666250159aa37018c64631a03fb4fbcebe3839424cfc",
+      "name": "adapter-sim-release-summary"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "dcf793ce7cf502174d9c91aa0403ac3f3e2c807f3a2993f0056d4b334c934fe7",
+      "name": "adapter-device-release"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "91a16dfe3093475750be5ffbc692de171c2face01d6395fe2a5fbcba84c7e1ec",
+      "name": "adapter-pin"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "git-status-after"
+    }
+  ],
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "tests": {
+    "adapter-sim-debug": 16,
+    "adapter-sim-release": 16,
+    "core-sim-debug": 14,
+    "core-sim-release": 14
+  },
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}
