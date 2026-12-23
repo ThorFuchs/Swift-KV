@@ -1,6 +1,6 @@
 # Working on Swift-KV
 
-Read Specification/KV-K0.md, Specification/KV-K0.1-Surface.md, Documentation/ARCHITECTURE.md, Documentation/DEVELOPER-SURFACE.md and ROADMAP.md. For K1, read Handoff/K1-JSON-Adapter.md.
+Read Specification/KV-K0.md, Specification/KV-K0.1-Surface.md, Documentation/ARCHITECTURE.md, Documentation/DEVELOPER-SURFACE.md and ROADMAP.md. For K1, read Handoff/K1-JSON-Adapter.md. For K2, read Specification/KV-K2-SQLite.md and run Tools/K2/qualify.py.
 The API and limits are experimental. Keep the KV module standard-library-only,
 zero external dependencies, strict Swift 6.4.2 concurrency and memory safety.
 Never use Swift String equality for key identity, lossy UTF-8 decoding,

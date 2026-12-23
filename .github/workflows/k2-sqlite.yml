@@ -1,0 +1,78 @@
+name: K2 SQLite Adapter
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/k2-sqlite.yml'
+      - 'Tools/K2/**'
+      - 'Package.swift'
+      - 'Sources/**'
+      - 'Adapters/KVSQLite/**'
+      - 'Adapters/KVJSON/Package.swift'
+      - 'Adapters/KVJSON/Sources/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/k2-sqlite.yml'
+      - 'Tools/K2/**'
+      - 'Package.swift'
+      - 'Sources/**'
+      - 'Adapters/KVSQLite/**'
+      - 'Adapters/KVJSON/Package.swift'
+      - 'Adapters/KVJSON/Sources/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    name: Linux — Swift 6.4.2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      # swift:6.4.2-noble
+      image: swift@sha256:97b9d09f1e922ee794067ea8eec4874083c97d2d5027a6a409e398d82ebca016
+    steps:
+      - name: Install Python
+        run: apt-get update -q && apt-get install -qy --no-install-recommends python3
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Tests, consumer and documentation
+        run: python3 -B Tools/K2/qualify.py --lane linux --output-dir .qualification/k2/linux
+      - name: Keep receipt and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: k2-linux-${{ github.sha }}
+          include-hidden-files: true
+          path: |
+            .qualification/k2/linux/qualification.json
+            .qualification/k2/linux/*.log
+          if-no-files-found: error
+          retention-days: 14
+  apple:
+    name: Apple ${{ matrix.lane }} — Swift 6.4.2
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [macos, ios]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Tests and builds
+        run: python3 -B Tools/K2/qualify.py --lane ${{ matrix.lane }} --output-dir ".qualification/k2/${{ matrix.lane }}"
+      - name: Keep receipt and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: k2-${{ matrix.lane }}-${{ github.sha }}
+          include-hidden-files: true
+          path: |
+            .qualification/k2/${{ matrix.lane }}/qualification.json
+            .qualification/k2/${{ matrix.lane }}/*.log
+          if-no-files-found: error
+          retention-days: 14

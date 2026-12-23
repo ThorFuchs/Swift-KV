@@ -41,7 +41,7 @@ standard-library-only and the default package graph has no external dependencies
 Qualification pins Swift 6.4.2, strict compiler checks, dependency graph,
 debug/optimized tests, actual external Linux consumer and DocC. To include
 actual WASI witness, provide the matching installed SDK path with
---wasm-sdk-path. Apple SDKs, JSON/SQLite persistence, CAS and sync are separate
+--wasm-sdk-path. Apple SDKs, the JSON and SQLite adapters, CAS and sync are separate
 gates. No stable API or release is implied by K0.1.
 
 ## Next
@@ -52,6 +52,10 @@ contract](Specification/KV-K1-JSON.md) and [K1 handoff](Handoff/K1-JSON-Adapter.
 The root product remains dependency-free. No stable distribution or persistence
 contract is implied.
 
-K1-R2: [API review and distribution/Apple qualification gates](Documentation/K1-R2-REVIEW.md). Standalone remote distribution now [PASS at an exact candidate revision](https://github.com/ThorFuchs/Swift-KV-JSON/blob/47a84dec50cb27b701a5f03436781b9c59b51e1a/Evidence/K1-R2/remote-qualification.json); actual [macOS](Evidence/K1/R2/apple-macos.json) and [iOS simulator](Evidence/K1/R2/apple-ios.json) evidence is recorded; K2 remains on hold until K1 is admitted.
+The experimental [KVSQLite adapter](Adapters/KVSQLite/README.md) stores maps with
+Swift-JSON values in a SQLite database that the application owns. It is another separately
+resolved package. See its [storage profile](Specification/KV-K2-SQLite.md).
+
+K1-R2: [API review and distribution/Apple qualification gates](Documentation/K1-R2-REVIEW.md). Standalone remote distribution now [PASS at an exact candidate revision](https://github.com/ThorFuchs/Swift-KV-JSON/blob/47a84dec50cb27b701a5f03436781b9c59b51e1a/Evidence/K1-R2/remote-qualification.json); actual [macOS](Evidence/K1/R2/apple-macos.json) and [iOS simulator](Evidence/K1/R2/apple-ios.json) evidence is recorded. K2 started on 2026-12-23.
 
 **Standalone KVJSON candidate:** [Swift-KV-JSON](https://github.com/ThorFuchs/Swift-KV-JSON/pull/1) is the owner-provisioned successor package root. The nested adapter on this draft branch is frozen qualification provenance; do not evolve it as a second implementation. The core product and dependency graph remain independent.

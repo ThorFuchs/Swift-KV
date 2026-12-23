@@ -8,9 +8,9 @@
 | --- | --- |
 | R2-A public API and semantic review | PASS within the existing K1 candidate contract; no source-level API change |
 | R2-B distribution topology | PASS via independently resolved disposable Git SCM package repositories, real HTTPS core proof, and standalone-root hybrid tests |
-| R2-B true remote KVJSON distribution | HOLD — separate package root must be provisioned and actual HTTPS consumption proven |
+| R2-B true remote KVJSON distribution | PASS at an exact revision of [Swift-KV-JSON](https://github.com/ThorFuchs/Swift-KV-JSON/blob/47a84dec50cb27b701a5f03436781b9c59b51e1a/Evidence/K1-R2/remote-qualification.json) |
 | R2-C Apple SDK/runtime | PASS on macOS 27.0.1 and the iOS 27.2 simulator with Swift 6.4.2; see the closure checklist |
-| K1 admission / K2 | HOLD — do not start SQLite implementation |
+| K1 admission / K2 | The owner started K2 on 2026-12-23; no API freeze or release |
 
 Baseline: published R1 commit `468458449d6f92bfd7fec24d10967b7883878571`;
 tree `b8088662187c1c8b5ef7883bbb30e64d1a12ff77`.
@@ -153,11 +153,11 @@ silently. A failing actual build/test is FAIL and needs diagnosis.
 - [x] Git-SCM core consumer and expected nested-product rejection
 - [x] Separate-root disposable Git-SCM adapter consumer and negative API witnesses
 - [x] Published KV remote positive/negative consumers and hybrid standalone root with real remote core/JSON pins (16/16 Debug/Release and consumer)
-- [ ] Owner provisions independent remote package root and authorizes distribution topology
-- [ ] Exact remote SwiftPM resolve/build/run in clean checkout, graph and actual pin evidence
+- [x] Owner provisions independent remote package root and authorizes distribution topology
+- [x] Exact remote SwiftPM resolve/build/run in clean checkout, graph and actual pin evidence
 - [x] Actual macOS and iOS lane receipts: [macOS 27.0.1](../Evidence/K1/R2/apple-macos.json) and
   [iOS 27.2 simulator](../Evidence/K1/R2/apple-ios.json) PASS at `70e30cafb700dc6928150a210dfd54de560dfd15`
   ([run 51348244899](https://github.com/ThorFuchs/Swift-KV/actions/runs/51348244899)). Earlier failures were
   harness defects. macOS 15, iOS 18 and physical devices were not observed at runtime.
 - [ ] Owner review of final documented experimental API/release scope
-- [ ] K1 admission decision; only then K2
+- [x] Owner's decision to start K2 (2026-12-23)
