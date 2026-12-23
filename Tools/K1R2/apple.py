@@ -146,6 +146,8 @@ def main():
                 clones = out / (name + "-clones")
                 common = ["xcodebuild", "-scheme", scheme, "-clonedSourcePackagesDirPath", clones,
                           "CODE_SIGNING_ALLOWED=NO", "SWIFT_STRICT_CONCURRENCY=complete",
+                          # Xcode suppresses warnings in remote packages, which conflicts with -Werror.
+                          "SWIFT_SUPPRESS_WARNINGS=NO",
                           "OTHER_SWIFT_FLAGS=$(inherited) -strict-memory-safety -Werror StrictMemorySafety"]
                 for mode in ("Debug", "Release"):
                     label = name + "-sim-" + mode.lower()
