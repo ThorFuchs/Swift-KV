@@ -52,9 +52,9 @@ contract](Specification/KV-K1-JSON.md) and [K1 handoff](Handoff/K1-JSON-Adapter.
 The root product remains dependency-free. No stable distribution or persistence
 contract is implied.
 
-The experimental [KVSQLite adapter](Adapters/KVSQLite/README.md) stores maps with
-Swift-JSON values in a SQLite database that the application owns. It is another separately
-resolved package. See its [storage profile](Specification/KV-K2-SQLite.md).
+The experimental [KVSQLite adapter](https://github.com/ThorFuchs/Swift-KV-SQLite) stores maps with
+Swift-JSON values in a SQLite database that the application owns. It has its own
+repository and [storage profile](https://github.com/ThorFuchs/Swift-KV-SQLite/blob/main/Specification/KV-K2-SQLite.md).
 
 K1-R2: [API review and distribution/Apple qualification gates](Documentation/K1-R2-REVIEW.md). Standalone remote distribution now [PASS at an exact candidate revision](https://github.com/ThorFuchs/Swift-KV-JSON/blob/47a84dec50cb27b701a5f03436781b9c59b51e1a/Evidence/K1-R2/remote-qualification.json); actual [macOS](Evidence/K1/R2/apple-macos.json) and [iOS simulator](Evidence/K1/R2/apple-ios.json) evidence is recorded. K2 started on 2026-12-23.
 

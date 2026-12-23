@@ -46,7 +46,7 @@ not need to import KV; Swift-JSON is the JSON semantic authority.
 ## K1 and K2 persistence design hypotheses
 
 These are the notes from before the adapters existed. The contracts are
-[KV-K1](../Specification/KV-K1-JSON.md) and [KV-K2](../Specification/KV-K2-SQLite.md).
+[KV-K1](../Specification/KV-K1-JSON.md) and [KV-K2](https://github.com/ThorFuchs/Swift-KV-SQLite/blob/main/Specification/KV-K2-SQLite.md).
 
 KVJSON is a separate adapter/package graph. Use a reviewed released Swift-JSON
 version; actual latest observed release at kickoff is 1.13.0, not yet pinned or
