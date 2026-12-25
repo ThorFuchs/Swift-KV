@@ -24,12 +24,14 @@ Generic values are not automatically persistent or JSON-encodable.
 ## Package
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-KV.git", .upToNextMinor(from: "0.1.0"))
+.package(url: "https://github.com/ThorFuchs/Swift-KV.git", from: "0.1.0")
 // target dependency:
 .product(name: "KV", package: "Swift-KV")
 ```
 
 Until 1.0, a new minor version can change the API; see the [changelog](CHANGELOG.md).
+The open range lets packages that share KV resolve together; `Package.resolved` keeps an app on
+the version it was tested with.
 Swift tools 6.4, Swift 6 language mode, library product and module KV.
 Declared macOS 15 / iOS 18 floors; tested on macOS 27 and the iOS 27.2
 simulator, not yet on the oldest declared systems. The core is
