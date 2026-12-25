@@ -24,7 +24,8 @@ Generic values are not automatically persistent or JSON-encodable.
 ## Package
 
 Swift tools 6.4, Swift 6 language mode, library product and module KV.
-Declared macOS 15 / iOS 18 floors; SDK qualification deferred. The core is
+Declared macOS 15 / iOS 18 floors; tested on macOS 27 and the iOS 27.2
+simulator, not yet on the oldest declared systems. The core is
 standard-library-only and the default package graph has no external dependencies.
 
 - [Developer surface review](Documentation/DEVELOPER-SURFACE.md)
@@ -34,6 +35,7 @@ standard-library-only and the default package graph has no external dependencies
 - [DocC catalog](Sources/KV/KV.docc/KV.md)
 - [Implementation roadmap](ROADMAP.md)
 - [Workloads and memory](Documentation/WORKLOADS.md)
+- [K3 API and distribution review](Documentation/K3-REVIEW.md)
 - [Qualification evidence](Evidence/K01/README.md)
 
     swift test

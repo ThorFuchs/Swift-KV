@@ -24,7 +24,7 @@
     "CAS/transactional batches/sync",
     "release"
   ],
-  "recordedAtUTC": "2026-12-25T13:21:15.644253+00:00",
+  "recordedAtUTC": "2026-12-25T14:33:15.724682+00:00",
   "releaseTests": 16,
   "scope": "Linux x86_64 and WASI retest of the core for K3; not persistence or release",
   "sourceSHA256": {
@@ -36,7 +36,7 @@
     "Sources/KV/KV.docc/GettingStarted.md": "a37389abb0345ad63ae3e30834d494f8436b7cae4cf4af91f79c371e9f0a9aa5",
     "Sources/KV/KV.docc/KV.md": "048353b57428447ce2b74458e9f3c6687d0ab9c88f1b9a24436f591c0bba4e8e",
     "Sources/KV/KV.docc/KeyIdentity.md": "6deb3593112ed9b0adea08a4612947eb9cd4f76adf52ed71f8da172998fcf4d9",
-    "Sources/KV/KV.docc/PersistenceBoundary.md": "0a327662ba4091fd3943f9737d227e941deee996f3e50d9ac83d7e351feb0d9d",
+    "Sources/KV/KV.docc/PersistenceBoundary.md": "52ea0763197a7c4bb54819820cf84aada3a1609a3e62a2aeaabfddb096eade1d",
     "Sources/KV/KVError.swift": "143e97d963de37ad7da93c371d0e10dd6e5a4c9c657f748c98f44cda6ba13c7a",
     "Sources/KV/KVKey.swift": "ea727ff5e17679f827bcf4264cf28b2a6ea3269b83c78df33ce87ee706ace235",
     "Sources/KV/KVLimits.swift": "40ad11a72a96464aafdfcd2d3a1cc6c2a1be8791eb5be6f76454f0451cd5de02",
@@ -90,17 +90,17 @@
     },
     {
       "exitCode": 0,
-      "logSHA256": "e37c41eea5e3a2742eab4f7a6b420d84d87d490671597756b5685f23553353d8",
+      "logSHA256": "8c6b1c50010e79f69fd8daea74b826edf493616c492acefc878add819b8cd0db",
       "name": "tests-debug"
     },
     {
       "exitCode": 0,
-      "logSHA256": "328ac85f99651d0f11b00859f2cb7215fe068dd722f9da33227d6ccd87466d42",
+      "logSHA256": "2d999defc7ecf13793aab445b0c4b912c2b96f6e8ea4eff74183933440ed38e5",
       "name": "tests-release"
     },
     {
       "exitCode": 0,
-      "logSHA256": "a4245f82e232ad6f64c4deb016c55847f44446511b3770cdc3790c0304c9f644",
+      "logSHA256": "886ad576ea900678bbe5da8e1708e6d202902ee6548dca31d8bd43e5784f5f9e",
       "name": "consumer-native"
     },
     {
@@ -146,7 +146,7 @@
     },
     {
       "exitCode": 0,
-      "logSHA256": "df577f92fb468c61a527b6a6f52e2832bebbaeb7b9610aa2ecdd73b011bd1c71",
+      "logSHA256": "b10fa9eee4772f56204b5568cc4d46825d59d65e08772ffe0465dac68d0f9985",
       "name": "builder-experiment"
     },
     {
@@ -161,12 +161,12 @@
     },
     {
       "exitCode": 0,
-      "logSHA256": "6e19030e8dec8f21b6304d682779da44769b79b97ab2e01dbff31b1a144c07a0",
+      "logSHA256": "3955454e27eeb3f4d8adc96fd0e73df9ed70a28bc74736499c721b33def2e3c3",
       "name": "doc-examples"
     },
     {
       "exitCode": 0,
-      "logSHA256": "b819d807ac0f5afcdd3ecf63641e42df76db7f6034e3b5262d5056e4e00cbb0f",
+      "logSHA256": "63582fd5854f24a073954965e04d804de2c33971ae50bfaadc69ef951f6df39e",
       "name": "wasm-build"
     },
     {
