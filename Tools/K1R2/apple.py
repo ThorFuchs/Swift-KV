@@ -103,14 +103,14 @@ def main():
         if args.lane == "macos":
             root_manifest = structured("root-manifest", ["xcrun", "swift", "package", "dump-package"], ["dependencies"])
             require(not root_manifest["dependencies"], "root gained dependencies")
-            for name, path, count in [("core", ROOT, 14), ("adapter", ADAPTER, 16)]:
+            for name, path, count in [("core", ROOT, 16), ("adapter", ADAPTER, 16)]:
                 scratch = out / (name + "-build")
                 for mode in ("debug", "release"):
                     log = run(name + "-" + mode, ["xcrun", "swift", "test", "--package-path", path,
                               "--scratch-path", scratch, "-c", mode, *FLAGS])
                     # Swift Testing emits one summary for each suite/test run.
                     counts = sorted(int(n) for n in re.findall(r"Test run with (\d+) tests[^\n]*passed", log))
-                    require(counts == ([14] if name == "core" else [4, 12]), f"unexpected tests: {counts}")
+                    require(counts == ([16] if name == "core" else [4, 12]), f"unexpected tests: {counts}")
                     report["tests"][name + "-" + mode] = count
                 if name == "adapter":
                     checkout("adapter-pin", scratch / "checkouts")
@@ -137,7 +137,7 @@ def main():
             runtime, device = max(choices, key=lambda pair: pair[0])
             report["simulator"] = {"runtime": ".".join(map(str, runtime)), "name": device["name"], "udid": device["udid"]}
             for name, path, schemes, count in [
-                ("core", ROOT, ["Swift-KV-Package", "KV", "Swift-KV"], 14),
+                ("core", ROOT, ["Swift-KV-Package", "KV", "Swift-KV"], 16),
                 ("adapter", ADAPTER, ["KVJSON-Package", "KVJSON"], 16)]:
                 listing = structured(name + "-schemes", ["xcodebuild", "-list", "-json"], ["workspace", "project"], cwd=path)
                 available = listing.get("workspace", listing.get("project", {})).get("schemes", [])

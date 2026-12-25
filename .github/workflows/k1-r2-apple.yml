@@ -4,6 +4,7 @@ on:
     branches:
       - work/k1-json-codec
       - work/k1-r2-*
+      - work/k3-*
     paths:
       - '.github/workflows/k1-r2-apple.yml'
       - 'Tools/K1R2/apple.py'
@@ -11,6 +12,8 @@ on:
       - 'Sources/**'
       - 'Tests/**'
       - 'Adapters/KVJSON/**'
+      - 'Experiments/Workloads/**'
+      - 'Tools/K3/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +35,9 @@ jobs:
           persist-credentials: false
       - name: Strict runtime qualification
         run: python3 -B Tools/K1R2/apple.py --lane ${{ matrix.lane }} --output-dir ".qualification/k1/r2-${{ matrix.lane }}"
+      - name: Workload measurements
+        if: matrix.lane == 'macos'
+        run: python3 -B Tools/K3/workloads.py --output .qualification/k1/r2-macos/workloads.json
       - name: Preserve receipts and logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -40,5 +46,6 @@ jobs:
           path: |
             .qualification/k1/r2-${{ matrix.lane }}/qualification.json
             .qualification/k1/r2-${{ matrix.lane }}/*.log
+            .qualification/k1/r2-${{ matrix.lane }}/workloads.json
           if-no-files-found: error
           retention-days: 14

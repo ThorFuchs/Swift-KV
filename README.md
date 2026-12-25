@@ -34,6 +34,7 @@ standard-library-only and the default package graph has no external dependencies
 - [Architecture and persistence direction](Documentation/ARCHITECTURE.md)
 - [DocC catalog](Sources/KV/KV.docc/KV.md)
 - [Implementation roadmap](ROADMAP.md)
+- [Workloads and memory](Documentation/WORKLOADS.md)
 - [K3 API and distribution review](Documentation/K3-REVIEW.md)
 - [Qualification evidence](Evidence/K01/README.md)
 
