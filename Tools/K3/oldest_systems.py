@@ -69,6 +69,11 @@ def build(folder):
     (folder / "build.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
 
 
+def ios_runtime():
+    runtimes = json.loads(output("xcrun", "simctl", "list", "runtimes", "available", "-j"))["runtimes"]
+    return next((r for r in runtimes if r.get("platform") == "iOS" and r["version"] == IOS), None)
+
+
 def run(folder):
     report = json.loads((folder / "build.json").read_text())
     for name, witness in report["witnesses"].items():
@@ -83,9 +88,12 @@ def run(folder):
     report["witnesses"]["macos"].update(ranOn=f"macOS {system}", result="PASS")
     print("PASS macOS", system, flush=True)
 
-    runtimes = json.loads(output("xcrun", "simctl", "list", "runtimes", "available", "-j"))["runtimes"]
-    runtime = next((r for r in runtimes if r.get("platform") == "iOS" and r["version"] == IOS), None)
-    require(runtime, f"no iOS {IOS} runtime: {[r['name'] for r in runtimes]}")
+    runtime = ios_runtime()
+    if runtime is None:
+        # Hosted Macs carry only the newest iOS 18 simulators.
+        output("xcodebuild", "-downloadPlatform", "iOS", "-buildVersion", IOS)
+        runtime = ios_runtime()
+    require(runtime, f"no iOS {IOS} runtime, even after downloading it")
     phone = next(d for d in runtime["supportedDeviceTypes"] if d["productFamily"] == "iPhone")
     device = output("xcrun", "simctl", "create", "kv-oldest-ios", phone["identifier"], runtime["identifier"])
     try:
