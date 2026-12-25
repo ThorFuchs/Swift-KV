@@ -33,8 +33,9 @@ Until 1.0, a new minor version can change the API; see the [changelog](CHANGELOG
 The open range lets packages that share KV resolve together; `Package.resolved` keeps an app on
 the version it was tested with.
 Swift tools 6.4, Swift 6 language mode, library product and module KV.
-Declared macOS 15 / iOS 18 floors; tested on macOS 27 and the iOS 27.2
-simulator, not yet on the oldest declared systems. The core is
+Declared macOS 15 / iOS 18 floors; the tests run on macOS 27 and in the iOS 27.2
+simulator, a small consumer also on macOS 15 and in the iOS 18.0 simulator. Nothing has run on a
+physical iOS device yet. The core is
 standard-library-only and the default package graph has no external dependencies.
 
 - [Developer surface review](Documentation/DEVELOPER-SURFACE.md)

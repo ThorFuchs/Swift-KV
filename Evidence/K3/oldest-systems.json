@@ -1,0 +1,23 @@
+{
+  "builtOn": "27.0.1",
+  "format": "swift-kv-k3-oldest-systems-v1",
+  "sourceCommit": "39ff8a9164ebfa1a17a1e1e399d3f78b9ca84075",
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "witnesses": {
+    "ios-simulator": {
+      "minimumSystem": "18.0",
+      "ranOn": "iOS 18.0 (22A3351), iPhone 16 Pro",
+      "result": "PASS",
+      "sha256": "3108353d4cd01bd0b678b14d409cb85597347f5d2f29308460c8a1e75e37486d",
+      "target": "arm64-apple-ios18.0-simulator"
+    },
+    "macos": {
+      "minimumSystem": "15.0",
+      "ranOn": "macOS 15.8.3",
+      "result": "PASS",
+      "sha256": "e9ef8c5367c3ca87462efdc0a99af87f56dd426c0607decf5784cd84856da1e1",
+      "target": "arm64-apple-macosx15.0"
+    }
+  },
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}
