@@ -38,7 +38,26 @@ public struct KVKey: Sendable, Hashable, Comparable {
     public static func == (lhs: Self, rhs: Self) -> Bool { lhs.storage == rhs.storage }
 
     /// Hashes the exact UTF-8 bytes; hash values are not portable identities.
-    public func hash(into hasher: inout Hasher) { hasher.combine(storage) }
+    public func hash(into hasher: inout Hasher) {
+        // Eight bytes at a time: Array would feed the hasher byte by byte.
+        hasher.combine(storage.count)
+        var index = 0
+        while storage.count - index >= 8 {
+            var word: UInt64 = 0
+            for offset in 0..<8 {
+                word |= UInt64(storage[index + offset]) << UInt64(8 * offset)
+            }
+            hasher.combine(word)
+            index += 8
+        }
+        guard index < storage.count else { return }
+        var rest: UInt64 = 0
+        while index < storage.count {
+            rest = rest << 8 | UInt64(storage[index])
+            index += 1
+        }
+        hasher.combine(rest)
+    }
 
     /// Compares unsigned bytes lexicographically, with a shorter prefix first.
     public static func < (lhs: Self, rhs: Self) -> Bool {

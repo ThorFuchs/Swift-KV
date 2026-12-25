@@ -52,8 +52,8 @@ public struct KVMap<Value> {
     public mutating func replace(_ value: Value, for key: KVKey) throws(KVError) -> Value {
         try checkKey(key)
         guard let index = storage.index(forKey: key) else { throw .missingKey }
-        let previous = storage[index].value
-        storage.updateValue(value, forKey: key)
+        let previous = storage.values[index]
+        storage.values[index] = value
         return previous
     }
 
@@ -61,10 +61,14 @@ public struct KVMap<Value> {
     @discardableResult
     public mutating func put(_ value: Value, for key: KVKey) throws(KVError) -> KVLookup<Value> {
         try checkKey(key)
-        let previous = lookup(key)
-        if case .missing = previous { try checkCapacity() }
+        if let index = storage.index(forKey: key) {
+            let previous = storage.values[index]
+            storage.values[index] = value
+            return .present(previous)
+        }
+        try checkCapacity()
         storage.updateValue(value, forKey: key)
-        return previous
+        return .missing
     }
 
     /// Explicit removal. Removing an absent key is a no-op returning .missing.

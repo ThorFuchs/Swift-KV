@@ -33,6 +33,7 @@ standard-library-only and the default package graph has no external dependencies
 - [Architecture and persistence direction](Documentation/ARCHITECTURE.md)
 - [DocC catalog](Sources/KV/KV.docc/KV.md)
 - [Implementation roadmap](ROADMAP.md)
+- [Workloads and memory](Documentation/WORKLOADS.md)
 - [Qualification evidence](Evidence/K01/README.md)
 
     swift test

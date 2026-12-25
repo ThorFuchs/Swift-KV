@@ -1,0 +1,523 @@
+{
+ "format": "swift-kv-k3-workloads-v1",
+ "entries": 100000,
+ "rounds": 5,
+ "unit": "nanoseconds per operation",
+ "swift": "Swift version 6.4.2 (swift-6.4.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+ "system": "Linux x86_64",
+ "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "timings": [
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "key from String",
+   "median": 285.3,
+   "fastest": 278.3,
+   "slowest": 306.9
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "key from bytes",
+   "median": 171.3,
+   "fastest": 168.9,
+   "slowest": 175.8
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "hash key",
+   "median": 47.7,
+   "fastest": 46.9,
+   "slowest": 48.1
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "reference: hash String",
+   "median": 135.9,
+   "fastest": 126.2,
+   "slowest": 161.6
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "import",
+   "median": 1262.4,
+   "fastest": 1242.8,
+   "slowest": 1312.6
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "reference: build [String: Int]",
+   "median": 1097.9,
+   "fastest": 918.6,
+   "slowest": 1144.3
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "lookup, present",
+   "median": 288.0,
+   "fastest": 279.8,
+   "slowest": 315.0
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "reference: lookup, present",
+   "median": 174.0,
+   "fastest": 167.8,
+   "slowest": 181.7
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "lookup, missing",
+   "median": 181.6,
+   "fastest": 177.8,
+   "slowest": 198.4
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "lookup by String",
+   "median": 658.9,
+   "fastest": 649.1,
+   "slowest": 699.9
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "replace",
+   "median": 195.3,
+   "fastest": 193.5,
+   "slowest": 199.7
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "put, present",
+   "median": 305.8,
+   "fastest": 269.8,
+   "slowest": 322.3
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "remove and insert",
+   "median": 824.1,
+   "fastest": 804.3,
+   "slowest": 835.9
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "first change of a copy, per entry",
+   "median": 28.0,
+   "fastest": 26.9,
+   "slowest": 31.9
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "sorted keys",
+   "median": 946.9,
+   "fastest": 941.0,
+   "slowest": 952.3
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "sorted entries",
+   "median": 2427.7,
+   "fastest": 2236.0,
+   "slowest": 2471.7
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "reference: sorted by UTF-8",
+   "median": 1627.5,
+   "fastest": 1586.9,
+   "slowest": 1723.4
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "refuse entry over the limit",
+   "median": 193.9,
+   "fastest": 187.2,
+   "slowest": 239.5
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "name": "refuse a 1 MiB key",
+   "median": 72.0,
+   "fastest": 70.9,
+   "slowest": 72.2
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "key from String",
+   "median": 324.4,
+   "fastest": 317.4,
+   "slowest": 353.5
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "key from bytes",
+   "median": 152.1,
+   "fastest": 149.6,
+   "slowest": 161.8
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "hash key",
+   "median": 41.5,
+   "fastest": 39.8,
+   "slowest": 44.7
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "reference: hash String",
+   "median": 389.1,
+   "fastest": 382.3,
+   "slowest": 391.5
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "import",
+   "median": 1065.8,
+   "fastest": 1032.1,
+   "slowest": 1072.6
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "reference: build [String: Int]",
+   "median": 1843.2,
+   "fastest": 1820.1,
+   "slowest": 1893.8
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "lookup, present",
+   "median": 379.4,
+   "fastest": 323.5,
+   "slowest": 420.6
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "reference: lookup, present",
+   "median": 718.5,
+   "fastest": 611.6,
+   "slowest": 755.7
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "lookup, missing",
+   "median": 307.0,
+   "fastest": 296.5,
+   "slowest": 315.3
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "lookup by String",
+   "median": 1378.2,
+   "fastest": 1354.7,
+   "slowest": 1413.2
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "replace",
+   "median": 286.5,
+   "fastest": 259.9,
+   "slowest": 291.9
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "put, present",
+   "median": 343.4,
+   "fastest": 318.7,
+   "slowest": 402.4
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "remove and insert",
+   "median": 969.0,
+   "fastest": 939.0,
+   "slowest": 1034.1
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "first change of a copy, per entry",
+   "median": 29.0,
+   "fastest": 26.2,
+   "slowest": 36.5
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "sorted keys",
+   "median": 1438.4,
+   "fastest": 1345.2,
+   "slowest": 1479.5
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "sorted entries",
+   "median": 3100.0,
+   "fastest": 2881.9,
+   "slowest": 4061.3
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "reference: sorted by UTF-8",
+   "median": 3328.0,
+   "fastest": 2794.4,
+   "slowest": 3605.4
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "refuse entry over the limit",
+   "median": 305.6,
+   "fastest": 294.3,
+   "slowest": 313.2
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "name": "refuse a 1 MiB key",
+   "median": 71.1,
+   "fastest": 70.6,
+   "slowest": 77.7
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "key from String",
+   "median": 768.4,
+   "fastest": 748.9,
+   "slowest": 799.4
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "key from bytes",
+   "median": 227.4,
+   "fastest": 225.0,
+   "slowest": 257.7
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "hash key",
+   "median": 158.2,
+   "fastest": 153.3,
+   "slowest": 194.2
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "reference: hash String",
+   "median": 461.8,
+   "fastest": 377.4,
+   "slowest": 470.2
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "import",
+   "median": 3103.6,
+   "fastest": 3093.3,
+   "slowest": 3159.4
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "reference: build [String: Int]",
+   "median": 2346.5,
+   "fastest": 1898.4,
+   "slowest": 2458.4
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "lookup, present",
+   "median": 1274.5,
+   "fastest": 1184.3,
+   "slowest": 1327.2
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "reference: lookup, present",
+   "median": 715.3,
+   "fastest": 699.9,
+   "slowest": 743.2
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "lookup, missing",
+   "median": 901.2,
+   "fastest": 796.5,
+   "slowest": 962.6
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "lookup by String",
+   "median": 2601.6,
+   "fastest": 2588.6,
+   "slowest": 2680.8
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "replace",
+   "median": 1020.5,
+   "fastest": 969.0,
+   "slowest": 1044.4
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "put, present",
+   "median": 1110.8,
+   "fastest": 1046.9,
+   "slowest": 1123.0
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "remove and insert",
+   "median": 2401.4,
+   "fastest": 2142.5,
+   "slowest": 2916.7
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "first change of a copy, per entry",
+   "median": 53.9,
+   "fastest": 43.4,
+   "slowest": 58.2
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "sorted keys",
+   "median": 7374.2,
+   "fastest": 7134.1,
+   "slowest": 9813.8
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "sorted entries",
+   "median": 12412.1,
+   "fastest": 11806.1,
+   "slowest": 13112.8
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "reference: sorted by UTF-8",
+   "median": 22953.5,
+   "fastest": 22878.6,
+   "slowest": 24159.4
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "refuse entry over the limit",
+   "median": 775.5,
+   "fastest": 769.9,
+   "slowest": 842.7
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "name": "refuse a 1 MiB key",
+   "median": 69.8,
+   "fastest": 68.6,
+   "slowest": 73.0
+  }
+ ],
+ "memory": [
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "holds": "map",
+   "addedPeakBytes": 5976064
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "holds": "sorted",
+   "addedPeakBytes": 8617984
+  },
+  {
+   "keys": "short",
+   "keyBytes": 19,
+   "holds": "reference",
+   "addedPeakBytes": 10805248
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "holds": "map",
+   "addedPeakBytes": 7573504
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "holds": "sorted",
+   "addedPeakBytes": 10297344
+  },
+  {
+   "keys": "unicode",
+   "keyBytes": 37,
+   "holds": "reference",
+   "addedPeakBytes": 13918208
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "holds": "map",
+   "addedPeakBytes": 29679616
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "holds": "sorted",
+   "addedPeakBytes": 32534528
+  },
+  {
+   "keys": "long",
+   "keyBytes": 256,
+   "holds": "reference",
+   "addedPeakBytes": 34480128
+  }
+ ]
+}

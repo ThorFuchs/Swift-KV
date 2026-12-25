@@ -104,3 +104,18 @@ import Testing
     let copy = await Task { snapshot.lookup(a) }.value
     #expect(copy == .present([0,255]))
 }
+
+@Test func overwritingLeavesCopiesAndOtherEntriesAlone() throws {
+    let keys = try (0..<100).map { try KVKey("key-\($0)") }
+    let original = try KVMap<Int?>(entries: keys.enumerated().map { KVEntry(key: $1, value: $0) })
+    var changed = original
+    #expect(try changed.replace(nil, for: keys[3]) == 3)
+    #expect(try changed.put(-1, for: keys[3]) == .present(nil))
+    #expect(try changed.put(nil, for: keys[4]) == .present(4))
+    #expect(changed.count == 100)
+    for (index, key) in keys.enumerated() {
+        #expect(original[key] == .present(index))
+        let expected: Int? = switch index { case 3: -1; case 4: nil; default: index }
+        #expect(changed[key] == .present(expected))
+    }
+}
