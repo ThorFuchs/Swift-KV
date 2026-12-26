@@ -9,7 +9,8 @@ characters, and 256 bytes that differ only at the end.
 python3 -B Tools/K3/workloads.py --output workloads.json
 ```
 
-These are measurements on one machine, not a performance promise. The machine is a shared
+These are measurements on two machines, not a performance promise. Up to the section on macOS,
+the machine is a shared
 4-core Linux x86_64 virtual machine (Intel Xeon 2.10 GHz, Swift 6.4.2, release build).
 Medians of five rounds; code that didn't change differed by up to about a factor of two
 between two runs, so only larger or consistent differences mean something. All rounds are in
@@ -62,12 +63,46 @@ Peak memory that a process of its own adds for 100,000 entries:
 | `KVMap<Int>` and its sorted entries | 8.2 MiB | 9.8 MiB | 31.0 MiB |
 | `[String: Int]` | 10.3 MiB | 13.3 MiB | 32.9 MiB |
 
+## On macOS
+
+The same program on a hosted Mac (virtual Apple M1, macOS 27.0.1, Swift 6.4.2). The old sources weren't
+measured there, so these numbers say nothing about the change above. Compare within a table, not with
+the Linux machine.
+
+Microseconds per operation, `KVMap` / `[String: Int]`:
+
+| | 19 bytes | 37 bytes | 256 bytes |
+| --- | --- | --- | --- |
+| lookup, present | 0.63 / 0.21 | 0.56 / 0.54 | 0.96 / 0.64 |
+| import | 1.12 / 0.54 | 1.50 / 1.86 | 4.58 / 2.40 |
+| sorted entries | 3.84 / 1.93 | 4.27 / 3.40 | 11.26 / 29.37 |
+
+Microseconds per operation, `KVMap` alone:
+
+| | 19 bytes | 37 bytes | 256 bytes |
+| --- | --- | --- | --- |
+| hash key | 0.05 | 0.05 | 0.29 |
+| lookup, missing | 0.29 | 0.32 | 0.84 |
+| lookup by String | 1.05 | 1.31 | 2.86 |
+| replace | 0.59 | 0.69 | 0.94 |
+| put, present | 0.59 | 0.67 | 1.19 |
+| remove and insert | 1.18 | 1.28 | 3.00 |
+| sorted keys | 1.08 | 1.80 | 9.15 |
+
+Peak memory for 100,000 entries:
+
+| | 19 bytes | 37 bytes | 256 bytes |
+| --- | --- | --- | --- |
+| `KVMap<Int>` | 14.5 MiB | 16.1 MiB | 39.1 MiB |
+| `KVMap<Int>` and its sorted entries | 16.5 MiB | 18.1 MiB | 41.2 MiB |
+| `[String: Int]` | 18.4 MiB | 21.6 MiB | 43.1 MiB |
+
 ## Limits
 
-- Changing a copy of a map copies its table once: about 3 to 5 ms for 100,000 entries. Later
+- Changing a copy of a map copies its table once: about 3 to 6 ms for 100,000 entries. Later
   changes to that copy don't.
 - `entriesInUTF8Order()` sorts on every call: 0.2 to 1.2 s for 100,000 entries. Keep the
   result instead of calling it in a loop.
-- A key over the length limit is refused without reading or copying it: 0.07 µs for 1 MiB.
+- A key over the length limit is refused without reading or copying it: 0.07 to 0.15 µs for 1 MiB.
 - Looking up a `String` validates and copies it each time. Code that reads the same key often
   should keep the `KVKey`.
