@@ -1,0 +1,111 @@
+{
+  "architecture": "arm64",
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "format": "swift-kv-k1-r2-apple-v1",
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "lane": "macos",
+  "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+  "macSDK": "27.2",
+  "nativeConsumer": "PASS",
+  "notAdmitted": [
+    "physical iOS device execution",
+    "minimum OS runtime unless explicitly observed",
+    "App Store/distribution",
+    "K2"
+  ],
+  "recordedAtUTC": "2026-12-25T21:28:46.712137+00:00",
+  "sourceCommit": "aa1385e98414a2a0c10f058b3f0631d1f73ecd22",
+  "sourceStatusBefore": "",
+  "sourceTree": "dc1630b21d2b097a20793c210112aa42e6548290",
+  "status": "PASS",
+  "steps": [
+    {
+      "exitCode": 0,
+      "logSHA256": "e59c56f3d6ca1d34b599cc71355ca00e7206c797eadefd5fa8c902173c3edaca",
+      "name": "commit"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "15e80b571897278df80c7f6414fe20a9c2b81b1f360243a83ccec0d55e04749d",
+      "name": "tree"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "git-status"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "name": "compiler"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "name": "xcode"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "4ef10a0fc370704ea84699cf3851e51488598c5f1ab35cb572eb6b96278a8e5c",
+      "name": "macos-version"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "53e1ae253beb3b8a3b99dd2d4ec1eb641d392378329fcdccb560779fdf46de0b",
+      "name": "mac-sdk"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "51a904f28f3c963dd3a144b746ef1f701e8f6bc1a66f669e8960db3549351e97",
+      "name": "root-manifest"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "d6277d02be9322b5f39e8184012cc3d82e80188ee15b98d896e08f57c333f5a4",
+      "name": "core-debug"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "eaba88dadda657265d3582dccb135826e5a5e5b41e55d921c714eb8f96d6f6ab",
+      "name": "core-release"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "ce909580bbb3c585145a5ea35d89b2eb1b9e809a716a00c55884c4cfde58654c",
+      "name": "adapter-debug"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "5b0962a5a48837e47ff235950a0ca72692bf38235bc9bfc37a8450484bbcfd76",
+      "name": "adapter-release"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "91a16dfe3093475750be5ffbc692de171c2face01d6395fe2a5fbcba84c7e1ec",
+      "name": "adapter-pin"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "549f005245eb0bb92f4013d5bd3a1022e3739fe6c0ceaa2a7524790f3a20693d",
+      "name": "native-consumer"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "91a16dfe3093475750be5ffbc692de171c2face01d6395fe2a5fbcba84c7e1ec",
+      "name": "consumer-pin"
+    },
+    {
+      "exitCode": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "git-status-after"
+    }
+  ],
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "tests": {
+    "adapter-debug": 16,
+    "adapter-release": 16,
+    "core-debug": 16,
+    "core-release": 16
+  },
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}

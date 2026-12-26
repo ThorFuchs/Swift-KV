@@ -49,6 +49,9 @@ All of these only add something, so they need no decision now:
 
 ## Distribution
 
+Since this review, 0.1.0 was released and both adapters depend on it with a version range. The
+text below is the state before that.
+
 None of the three packages has a tag. Both adapters pin the same exact Swift-KV revision,
 because SwiftPM can't put two revisions into one graph. An app that uses both adapters works
 only while their pins move together, and it can't take a fix in the core on its own.
@@ -60,8 +63,9 @@ package.
 
 ## Still open for K3
 
-- Runs of the consumer on macOS 15 and iOS 18, the oldest declared systems
-- Apple runs of the final revision
 - A run on a physical iOS device
 
-The release and the API freeze are the owner's decision.
+The Apple runs of the released sources and the runs on macOS 15 and iOS 18.0 are recorded in
+[Evidence/K3](../Evidence/K3/README.md).
+
+The API freeze for 1.0 is the owner's decision.
