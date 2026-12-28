@@ -2,6 +2,11 @@
 
 Until 1.0, a new minor version (0.2.0) can change the API. Patch versions (0.1.1) don't.
 
+## Unreleased
+
+- A [website](https://thorfuchs.github.io/Swift-KV/) with examples, guides and the API reference.
+  Each release updates it.
+
 ## 0.1.0
 
 The first tagged version. The API is the one that Swift-KV-JSON and Swift-KV-SQLite already use.

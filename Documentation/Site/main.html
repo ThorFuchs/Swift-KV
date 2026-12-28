@@ -1,0 +1,115 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Swift 6.4 · macOS, iOS and Linux</p>
+      <h1 id="hero-title">Missing is not the same as nil.</h1>
+      <p class="lead">Swift KV is a small key-value map with exact rules. It compares keys byte by byte, tells a missing key from an empty value, and never overwrites by accident. It uses only the standard library.</p>
+      <p class="actions">
+        <a class="button primary" href="#get-started">Get started</a>
+        <a class="button" href="KV/documentation/kv/">Documentation</a>
+      </p>
+      <dl class="release-facts" aria-label="Documented source">
+        <div><dt>Version</dt><dd>{{version_link}}</dd></div>
+        <div><dt>Commit</dt><dd><a href="{{repo_url}}/tree/{{sha}}"><code>{{sha_short}}</code></a></dd></div>
+        <div><dt>Licence</dt><dd><a href="{{repo_url}}/blob/{{sha}}/LICENSE">Apache 2.0</a></dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Three keys. Theme has the value dark. Accent has the value nil. Language is missing.">
+        <path class="art-line" d="M176 65H300M176 155H300"/>
+        <path class="art-line" d="M176 245H300" stroke-dasharray="3 8"/>
+        <rect class="art-soft" x="16" y="38" width="160" height="54" rx="10"/><text x="96" y="70" text-anchor="middle">"theme"</text>
+        <rect class="art-soft" x="16" y="128" width="160" height="54" rx="10"/><text x="96" y="160" text-anchor="middle">"accent"</text>
+        <rect class="art-soft" x="16" y="218" width="160" height="54" rx="10"/><text x="96" y="250" text-anchor="middle">"language"</text>
+        <rect class="art-fill" x="300" y="38" width="244" height="54" rx="10"/><text class="art-on" x="422" y="70" text-anchor="middle">.present("dark")</text>
+        <rect class="art-fill" x="300" y="128" width="244" height="54" rx="10"/><text class="art-on" x="422" y="160" text-anchor="middle">.present(nil)</text>
+        <rect class="art-box" x="300" y="218" width="244" height="54" rx="10" stroke-dasharray="6 6"/><text x="422" y="250" text-anchor="middle">.missing</text>
+        <text class="art-label" x="16" y="312">Every lookup gives one of these answers.</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="get-started" aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title">Get started</h2>
+    <p class="section-lead">Fill a map, look up three keys, and see what happens when a write doesn't fit.</p>
+    <div class="steps">
+      <div>
+        <h3>1. Add the package</h3>
+        {{code|install|Package.swift|.package(url: "{{repo_url}}.git", from: "{{version}}")
+
+// in your target
+.product(name: "KV", package: "Swift-KV")}}
+        <h3>2. Read the result</h3>
+        <p>The accent color was set to <code>nil</code>, the language was never set. Both writes that don't fit are refused, and the map stays as it was.</p>
+        {{output|presence-out|Output with {{version}}|presence}}
+      </div>
+      {{file|presence-code|main.swift|Example/Sources/Presence/main.swift}}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="guarantees" aria-labelledby="guarantees-title">
+  <div class="wrap">
+    <h2 id="guarantees-title">What you can count on</h2>
+    <p class="section-lead">Each operation does one thing and says what it did.</p>
+    <div class="table-wrap">
+    <table class="facts-table">
+      <thead><tr><th scope="col">Situation</th><th scope="col">What you get</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">You look up a key</th><td><code>present</code> with the value, or <code>missing</code>. A stored <code>nil</code> is present.</td></tr>
+        <tr><th scope="row">You insert a key that exists</th><td>The error <code>duplicateKey</code>. The old value stays.</td></tr>
+        <tr><th scope="row">You replace a key that doesn't exist</th><td>The error <code>missingKey</code>. Nothing is added.</td></tr>
+        <tr><th scope="row">You want either</th><td><code>put</code> writes in both cases and returns what was there before.</td></tr>
+        <tr><th scope="row">You assign <code>nil</code></th><td>It is stored as a value. Only <code>remove</code> deletes.</td></tr>
+        <tr><th scope="row">Something is refused</th><td>A typed error. Its text never contains your key or value, so you can log it.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Look elsewhere if you need a database, observation or a map that several tasks change at once. <code>KVMap</code> lives in memory and is a value, like a dictionary. It is <code>Sendable</code> when its values are.</p>
+  </div>
+</section>
+
+<section class="band alt" id="keys" aria-labelledby="keys-title">
+  <div class="wrap">
+    <h2 id="keys-title">Two keys that look the same</h2>
+    <p class="section-lead">Unicode can write “é” in two ways. Swift strings treat them as equal, so a dictionary keeps one entry. Files, databases and other languages often see two. Swift KV keeps both.</p>
+    <div class="pair">
+      {{file|keys-code|main.swift|Example/Sources/Keys/main.swift}}
+      <div>
+        {{output|keys-out|Output with {{version}}|keys}}
+        <p>Upper and lower case differ too, and a slash or a leading zero is plain text. The order by bytes is the same everywhere, which helps when you write files or compare snapshots.</p>
+        <p class="links"><a href="KV/documentation/kv/keyidentity/">More about keys</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="import" aria-labelledby="import-title">
+  <div class="wrap">
+    <h2 id="import-title">Import data you don't trust</h2>
+    <p class="section-lead">Set how many entries you accept and how long a key may be. An import that breaks a rule gives you an error and no half-filled map.</p>
+    <div class="pair">
+      {{file|import-code|main.swift|Example/Sources/Import/main.swift}}
+      <div>
+        {{output|import-out|Output with {{version}}|import}}
+        <p>Without limits of your own, a map takes up to 100,000 entries and keys of up to 4,096 bytes. The size of the values isn't measured.</p>
+        <p class="links"><a href="KV/documentation/kv/kvlimits/">Limits in the reference</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="documentation" aria-labelledby="docs-title">
+  <div class="wrap">
+    <h2 id="docs-title">Documentation</h2>
+    <p class="section-lead">One module, three short guides and the full reference.</p>
+    <ul class="modules">
+      <li><a class="name" href="KV/documentation/kv/">KV</a><p>Keys, maps, lookups, limits and errors.</p><p class="more"><a href="KV/documentation/kv/gettingstarted/">Getting started</a> · <a href="KV/documentation/kv/keyidentity/">Key identity</a> · <a href="KV/documentation/kv/persistenceboundary/">Persistence and concurrency</a></p></li>
+      <li><a class="name" href="https://github.com/ThorFuchs/Swift-KV-JSON">Swift-KV-JSON</a><p>A separate package that reads and writes maps as versioned JSON documents. It has no release yet.</p></li>
+      <li><a class="name" href="https://github.com/ThorFuchs/Swift-KV-SQLite">Swift-KV-SQLite</a><p>A separate package that stores maps with JSON values in a SQLite database of your app. It has no release yet.</p></li>
+    </ul>
+    <p class="note">Swift KV is young. Until 1.0, a new minor version can change the API, and the <a href="{{repo_url}}/blob/{{sha}}/CHANGELOG.md">changelog</a> says how. What a lookup or an import costs is in the <a href="{{repo_url}}/blob/{{sha}}/Documentation/WORKLOADS.md">measurements</a>.</p>
+  </div>
+</section>

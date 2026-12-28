@@ -3,6 +3,8 @@
 Exact key-value mapping for Swift. A small storage-independent semantic layer,
 not a new database, JSON parser or filesystem.
 
+[Website and documentation](https://thorfuchs.github.io/Swift-KV/)
+
     import KV
 
     let composed = try KVKey("é")
