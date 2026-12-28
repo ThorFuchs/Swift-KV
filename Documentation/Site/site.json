@@ -1,0 +1,19 @@
+{
+  "repository": "Swift-KV",
+  "name": "KV",
+  "title": "Swift KV: exact keys and values for Swift",
+  "description": "A key-value map for Swift that compares keys byte by byte, tells a missing key from an empty value and never overwrites by accident.",
+  "family": "storage",
+  "mark": "M6 16a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0zM15 16H26M21.500 16v4M26 16v4",
+  "nav": [["#get-started", "Get started"], ["#guarantees", "Guarantees"], ["#keys", "Keys"], ["#import", "Import"], ["#documentation", "Documentation"]],
+  "docs": {
+    "command": ["Documentation/Site/build-docs.sh"],
+    "archives": ".build/docs",
+    "modules": ["KV"]
+  },
+  "outputs": {
+    "presence": ["swift", "run", "-q", "--package-path", "Documentation/Site/Example", "Presence"],
+    "keys": ["swift", "run", "-q", "--package-path", "Documentation/Site/Example", "Keys"],
+    "import": ["swift", "run", "-q", "--package-path", "Documentation/Site/Example", "Import"]
+  }
+}
